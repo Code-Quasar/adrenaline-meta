@@ -10,6 +10,7 @@
 | GET | `/events` | You | Shows the saved events. |
 | GET | `/conversations` | You | Returns the conversations as JSON. |
 | GET | `/conversations/view` | You | Shows the conversations as a chat page. |
+| GET | `/connections` | You | Returns the connected business portfolios and Pages. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
 
 ## Login flow
@@ -80,3 +81,22 @@ the server's local time). Reload it to see new messages.
 
 Only text messages are included. Like `/events`, these endpoints have no
 authentication.
+
+## Connections
+
+`GET /connections` returns the connected Pages grouped by business portfolio,
+without any token:
+
+```json
+[
+  {
+    "portfolio_id": "789",
+    "portfolio_name": "My Business",
+    "pages": [{"page_id": "123", "name": "My Page"}]
+  }
+]
+```
+
+Pages with no known portfolio are grouped under `"portfolio_id": null` and
+`"portfolio_name": "unknown"`. Log in again to update the portfolios. Like
+`/events`, this endpoint has no authentication.

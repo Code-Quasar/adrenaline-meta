@@ -1,6 +1,8 @@
 import threading
 from pathlib import Path
 
+from app.tokens import list_pages
+
 PORTFOLIOS_FILE = Path(__file__).parent.parent / "data" / "portfolios.txt"
 _lock = threading.Lock()
 
@@ -30,3 +32,18 @@ def save_portfolios(pages: list[dict]) -> None:
             "".join(f"{line}\n" for line in lines.values()), encoding="utf-8"
         )
         temporary.replace(PORTFOLIOS_FILE)
+
+
+def get_connections() -> list[dict]:
+    """Group the connected Pages by business portfolio."""
+    portfolios = _read_portfolios()
+    groups: dict[str | None, dict] = {}
+    for page in list_pages():
+        line = portfolios.get(page["page_id"])
+        portfolio_id, name = line.split(" | ", 2)[1:] if line else (None, "unknown")
+        group = groups.setdefault(
+            portfolio_id,
+            {"portfolio_id": portfolio_id, "portfolio_name": name, "pages": []},
+        )
+        group["pages"].append(page)
+    return list(groups.values())

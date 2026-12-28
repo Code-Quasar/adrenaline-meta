@@ -34,3 +34,15 @@ def get_page_token(page_id: str) -> str | None:
         if len(parts) == 3 and parts[0] == page_id:
             return parts[2]
     return None
+
+
+def list_pages() -> list[dict]:
+    """Return the connected Pages without their tokens."""
+    if not TOKENS_FILE.exists():
+        return []
+    lines = TOKENS_FILE.read_text(encoding="utf-8").splitlines()
+    return [
+        {"page_id": parts[0], "name": parts[1]}
+        for parts in (line.split(" | ") for line in lines)
+        if len(parts) == 3
+    ]

@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import settings
-from app.connections import save_portfolios
+from app.connections import get_connections, save_portfolios
 from app.conversations import get_conversations
 from app.events import read_events, save_event
 from app.replies import new_text_messages, reply_to_message
@@ -199,6 +199,11 @@ def view_conversations(request: Request):
     return templates.TemplateResponse(
         request, "conversations.html", {"conversations": get_conversations()}
     )
+
+
+@app.get("/connections")
+def show_connections():
+    return get_connections()
 
 
 @app.get("/health")
