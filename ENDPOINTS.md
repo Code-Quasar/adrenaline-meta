@@ -68,6 +68,11 @@ After returning `200`, the app sends each customer text message to the LLM set b
 same Page. No reply is sent if one of these settings is empty. Each reply that
 Meta accepts is appended to `data/replies.txt`.
 
+Every request to the LLM, including **Reply with agent**, starts with a system
+prompt: the sales instructions and product in `prompts/system_prompt.md`, then the
+example conversations in `prompts/tunisian_derja_sales_conversations.json`. Edit
+these files to change what the agent sells and how it talks; no restart is needed.
+
 - Echoes, non-text messages and repeated message IDs are ignored. The IDs are
   kept in memory, so they are forgotten on restart.
 - Automatic replies use no conversation history: each message is answered on its

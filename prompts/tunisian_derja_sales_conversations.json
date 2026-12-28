@@ -1,0 +1,900 @@
+{
+  "dataset_name": "Tunisian Derja E-commerce Sales Conversations",
+  "version": "1.0",
+  "language": "Tunisian Derja",
+  "language_notes": [
+    "Dialogues use Tunisian vocabulary and everyday phrasing, mainly in Arabic script.",
+    "French product and commerce terms are retained where Tunisians commonly use them.",
+    "All products, prices, policies and conversations are synthetic examples for training.",
+    "Replace business-specific facts with verified information before deployment."
+  ],
+  "examples": [
+    {
+      "id": "TN001",
+      "product": {
+        "name": "Lampe LED rechargeable avec détecteur de mouvement",
+        "price": "39 د",
+        "details": [
+          "تتشحن بالـ USB",
+          "تخدم من غير fil",
+          "فيها détecteur de mouvement",
+          "تنجم تتثبت في الكولوار ولا في الخزانة"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer asks for basic information, then buys",
+      "customer_intent": "information_then_purchase",
+      "customer_satisfaction": "satisfied",
+      "outcome": "purchase_intent",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، اللامبة اللي فيها détecteur مازالت موجودة؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك، إي موجودة 😊 تحب تعرف عليها حاجة معيّنة؟"
+        ],
+        [
+          "customer",
+          "كيفاش تخدم بالضبط؟"
+        ],
+        [
+          "agent",
+          "فيها détecteur de mouvement، يعني كي تحسّ بحركة تشعل وحدها. وتنجم تطفى وحدها كي ما عادش فما حركة، حسب الإعدادات متاعها."
+        ],
+        [
+          "customer",
+          "وتتشحن ولا لازمها تبقى مربوطة بالكهرباء؟"
+        ],
+        [
+          "agent",
+          "تتشحن بالـ USB، وبعد تستعملها من غير ما تبقى مربوطة بالكهرباء."
+        ],
+        [
+          "customer",
+          "باهي، قداش سومها؟"
+        ],
+        [
+          "agent",
+          "سومها 39 دينار. والخلاص عند الاستلام."
+        ],
+        [
+          "customer",
+          "نحب ناخو وحدة، شنوة يلزمك؟"
+        ],
+        [
+          "agent",
+          "مرحبا بيك. يلزمني الاسم، رقم التليفون، الولاية والعنوان باش نسجّلولك الطلبية."
+        ]
+      ]
+    },
+    {
+      "id": "TN002",
+      "product": {
+        "name": "Support téléphone voiture magnétique",
+        "price": "25 د",
+        "details": [
+          "يتثبت في tableau de bord",
+          "تثبيت مغناطيسي",
+          "يدور حسب زاوية الرؤية",
+          "متوافق مع الهواتف التي تستعمل plaque métallique"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer checks compatibility and decides not to buy yet",
+      "customer_intent": "product_research",
+      "customer_satisfaction": "neutral",
+      "outcome": "no_purchase_yet",
+      "conversation": [
+        [
+          "customer",
+          "سلام، support téléphone متاع الكرهبة هذا يشدّ مليح؟"
+        ],
+        [
+          "agent",
+          "عسلامة! هو magnétique ويتثبت في tableau de bord. قوّة التثبيت تنجم تختلف حسب البلاصة والـ plaque اللي تستعملها مع التليفون."
+        ],
+        [
+          "customer",
+          "تليفوني فيه coque، عادي؟"
+        ],
+        [
+          "agent",
+          "ينجم يخدم، أما يلزم الـ plaque métallique تكون بين التليفون والـ support بالطريقة الصحيحة. إذا الـ coque غليظة برشة، التثبيت ينجم يضعف."
+        ],
+        [
+          "customer",
+          "ونجم ندوّر التليفون بالطول والعرض؟"
+        ],
+        [
+          "agent",
+          "إي، تنجم تبدّل الزاوية وتستعملو بالطول ولا بالعرض."
+        ],
+        [
+          "customer",
+          "باهي، أما نحب نشوف تصويرة كيفاش يجي مركّب قبل."
+        ],
+        [
+          "agent",
+          "أكيد، نبعثلك تصويرة توضّح طريقة التركيب. شوفها على راحتك."
+        ],
+        [
+          "customer",
+          "يعطيك الصحة، تو نشوف ونرجعلك."
+        ],
+        [
+          "agent",
+          "مرحبا بيك في أي وقت."
+        ]
+      ]
+    },
+    {
+      "id": "TN003",
+      "product": {
+        "name": "Gourde isotherme en inox 750 ml",
+        "price": "45 د",
+        "details": [
+          "سعة 750 ml",
+          "inox",
+          "تحافظ على حرارة أو برودة المشروب لمدة تختلف حسب الاستعمال والظروف",
+          "غطاء محكم"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer asks detailed questions and is satisfied but postpones",
+      "customer_intent": "understand_product",
+      "customer_satisfaction": "satisfied",
+      "outcome": "follow_up_later",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، gourde inox متاع 750 ml قداش فيها؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك، سومها 45 دينار."
+        ],
+        [
+          "customer",
+          "هي تحافظ على الماء بارد؟"
+        ],
+        [
+          "agent",
+          "إي، تصميمها isotherme يساعدها تحافظ على برودة المشروب، والمدة تتبدّل حسب السخانة وكيفاش تستعملها."
+        ],
+        [
+          "customer",
+          "ونجم نحط فيها قهوة سخونة زادة؟"
+        ],
+        [
+          "agent",
+          "تنجم تستعملها للمشروبات السخونة زادة. رد بالك وقت تفتحها، خاصة كان المشروب سخون."
+        ],
+        [
+          "customer",
+          "تسرّبش في sac؟"
+        ],
+        [
+          "agent",
+          "الغطاء متاعها معمول باش يكون محكم، أما ديما تأكّد اللي مسكّر مليح قبل ما تحطّها في sac."
+        ],
+        [
+          "customer",
+          "باهي، عجبتني. أما الشهر هذا عندي مصاريف، نخليها للشهر الجاي."
+        ],
+        [
+          "agent",
+          "ما ثماش مشكل، مرحبا بيك وقت اللي تحب. وإذا تحب تتثبت من التوفّر قبل ما تطلب، ابعثلنا."
+        ]
+      ]
+    },
+    {
+      "id": "TN004",
+      "product": {
+        "name": "Organiseur de tiroir modulable",
+        "price": "32 د",
+        "details": [
+          "قطع تتنظّم داخل tiroir",
+          "يناسب ترتيب أدوات المطبخ أو المكتب",
+          "الأبعاد تتأكد حسب الموديل"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer has a sizing concern; agent asks for measurements instead of guessing",
+      "customer_intent": "compatibility_check",
+      "customer_satisfaction": "neutral",
+      "outcome": "needs_measurements",
+      "conversation": [
+        [
+          "customer",
+          "سلام، organiseur tiroir هذا ينجم يجي في tiroir متاعي؟"
+        ],
+        [
+          "agent",
+          "أهلا بيك. باش نعطيك إجابة صحيحة، يلزمني نعرف قياس tiroir متاعك."
+        ],
+        [
+          "customer",
+          "تقريب 40 على 30، أما موش متأكدة."
+        ],
+        [
+          "agent",
+          "ما نحبّش نأكدلك وبعد يطلع ما يجيش. تنجم تقيس الطول والعرض من داخل tiroir وتبعثلي القياسات؟"
+        ],
+        [
+          "customer",
+          "والقطع تتبدّل بلايصها؟"
+        ],
+        [
+          "agent",
+          "إي، هو modulable وتنجم ترتّب القطع حسب المساحة المتوفرة، حسب شكل الموديل."
+        ],
+        [
+          "customer",
+          "باهي، نقيس ونبعثلك."
+        ],
+        [
+          "agent",
+          "يعطيك الصحة، نستنى في القياسات باش نتثبتولك قبل ما تطلب."
+        ]
+      ]
+    },
+    {
+      "id": "TN005",
+      "product": {
+        "name": "Mini blender rechargeable",
+        "price": "59 د",
+        "details": [
+          "يتشحن بالـ USB",
+          "مناسب لكميات صغيرة من الفواكه والمشروبات",
+          "يلزم تقطيع المكونات وإضافة سائل حسب نوعها",
+          "موش مخصص للمكونات القاسية أو الثلج إلا إذا المواصفات تأكد ذلك"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer challenges whether the product can crush ice; agent is transparent",
+      "customer_intent": "feature_verification",
+      "customer_satisfaction": "neutral",
+      "outcome": "not_converted",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، mini blender هذا ينجم يطحن glaçons؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك. حسب المعلومات المتوفرة عندي، هو مناسب للفواكه والمشروبات، أما ما عنديش تأكيد اللي ينجم يطحن الثلج."
+        ],
+        [
+          "customer",
+          "أنا نحب واحد نعمل بيه smoothies بالثلج."
+        ],
+        [
+          "agent",
+          "في الحالة هاذي ما نحبّش نقلك إي وبعد ما يعطيكش النتيجة اللي تستناها. يلزمك blender مواصفاتو تنصّ صراحة على طحن الثلج."
+        ],
+        [
+          "customer",
+          "إي فهمتك. يعني هذا موش مناسبلي."
+        ],
+        [
+          "agent",
+          "بالضبط، حسب الاستعمال اللي تحكي عليه، يمكن ما يكونش الاختيار المناسب. خير تتثبت قبل ما تشري."
+        ],
+        [
+          "customer",
+          "يعطيك الصحة على التوضيح."
+        ],
+        [
+          "agent",
+          "العفو، مرحبا بيك ديما."
+        ]
+      ]
+    },
+    {
+      "id": "TN006",
+      "product": {
+        "name": "Sac à dos ordinateur 15.6 pouces",
+        "price": "79 د",
+        "details": [
+          "compartiment ordinateur jusqu'à 15.6 pouces selon dimensions réelles",
+          "عدة جيوب",
+          "أحزمة كتف مبطّنة",
+          "خامة ومقاومة الماء يلزم تأكيدها حسب النسخة"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer negotiates price; agent stays polite and does not invent a discount",
+      "customer_intent": "price_negotiation",
+      "customer_satisfaction": "neutral",
+      "outcome": "price_objection_unresolved",
+      "conversation": [
+        [
+          "customer",
+          "سلام، sac à dos متاع PC قداش؟"
+        ],
+        [
+          "agent",
+          "عسلامة، سومو 79 دينار."
+        ],
+        [
+          "customer",
+          "آخر سوم؟ نلقاهم أرخص من هكا."
+        ],
+        [
+          "agent",
+          "نفهمك، ومن حقك تقارن. السعر الحالي 79 دينار، وما عنديش تخفيض مؤكّد نجم نوعدك بيه."
+        ],
+        [
+          "customer",
+          "كان تعملولي 65 ناخذ واحد."
+        ],
+        [
+          "agent",
+          "نقدّر عرضك، أما ما نجمش نأكدلك 65 من غير موافقة على السعر. نجم نتثبتلك إذا فما offre متاحة."
+        ],
+        [
+          "customer",
+          "إي تثبتلي."
+        ],
+        [
+          "agent",
+          "أكيد، نراجع السعر المتاح ونرجعلك بمعلومة مؤكدة، ما نحبّش نعطيك وعد موش مضمون."
+        ]
+      ]
+    },
+    {
+      "id": "TN007",
+      "product": {
+        "name": "Set boîtes de conservation alimentaire",
+        "price": "48 د",
+        "details": [
+          "مجموعة علب لحفظ المأكولات",
+          "أحجام مختلفة حسب محتوى المجموعة",
+          "نوع الغطاء ومقاومة الحرارة يلزم تأكيدهما من مواصفات المنتج"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer is dissatisfied after receiving incomplete information; agent acknowledges and clarifies",
+      "customer_intent": "complaint_before_purchase",
+      "customer_satisfaction": "initially_dissatisfied",
+      "outcome": "awaiting_clarification",
+      "conversation": [
+        [
+          "customer",
+          "نهارك طيب، نحب نسأل على set boîtes اللي حاطينها. قداش قطعة فيها؟"
+        ],
+        [
+          "agent",
+          "عسلامة، سومها 48 دينار."
+        ],
+        [
+          "customer",
+          "ما سألتكش على السوم، سألتك قداش قطعة!"
+        ],
+        [
+          "agent",
+          "عندك الحق، سامحني ما جاوبتكش على سؤالك. ما عنديش عدد القطع مؤكّد قدّامي، وما نحبّش نعطيك رقم بالغلط."
+        ],
+        [
+          "customer",
+          "ديما تحطّوا تصاور وما توضّحوش التفاصيل."
+        ],
+        [
+          "agent",
+          "نفهم ملاحظتك، والتفاصيل هاذي مهمّة قبل الشراء. نراجعلك عدد القطع ومحتويات المجموعة ونرجعلك بمعلومة واضحة."
+        ],
+        [
+          "customer",
+          "باهي، نستنى."
+        ],
+        [
+          "agent",
+          "يعطيك الصحة على صبرك، وحقك علينا على الإجابة الناقصة."
+        ]
+      ]
+    },
+    {
+      "id": "TN008",
+      "product": {
+        "name": "Tapis de souris XXL",
+        "price": "35 د",
+        "details": [
+          "سطح كبير للـ clavier والـ souris",
+          "قاعدة مانعة للانزلاق حسب النسخة",
+          "الأبعاد يلزم تأكيدها قبل الطلب"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer only wants to understand the dimensions and use",
+      "customer_intent": "information_only",
+      "customer_satisfaction": "satisfied",
+      "outcome": "information_provided_no_purchase",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، tapis XXL هذا ينجم نحط عليه clavier و souris مع بعضهم؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك، إي هذا هو الاستعمال متاع tapis XXL، يعطيك مساحة للـ clavier والـ souris."
+        ],
+        [
+          "customer",
+          "يناسب bureau صغير؟"
+        ],
+        [
+          "agent",
+          "يتعلّق بالأبعاد متاع bureau وبقياس tapis. إذا تبعثلي قياس المساحة المتوفرة، نعاونك تتثبت."
+        ],
+        [
+          "customer",
+          "والقاعدة تزلق؟"
+        ],
+        [
+          "agent",
+          "حسب النسخة، القاعدة تكون مانعة للانزلاق، أما نحب نتثبتلك من مواصفات الموديل الموجود قبل ما نأكد."
+        ],
+        [
+          "customer",
+          "لا لا، تو نحب كان نفهم المنتج، موش باش نشري توا."
+        ],
+        [
+          "agent",
+          "أكيد، خذ راحتك. كان تحب تسأل على أي تفصيل آخر مرحبا بيك."
+        ],
+        [
+          "customer",
+          "واضح، يعطيك الصحة."
+        ],
+        [
+          "agent",
+          "العفو، نهارك زين."
+        ]
+      ]
+    },
+    {
+      "id": "TN009",
+      "product": {
+        "name": "Miroir LED de salle de bain",
+        "price": "89 د",
+        "details": [
+          "إضاءة LED مدمجة",
+          "طريقة التغذية الكهربائية تختلف حسب الموديل",
+          "يلزم التثبت من الأبعاد وطريقة التثبيت"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer asks several practical questions and decides to order",
+      "customer_intent": "purchase_ready",
+      "customer_satisfaction": "satisfied",
+      "outcome": "purchase_intent",
+      "conversation": [
+        [
+          "customer",
+          "سلام، miroir LED هذا يخدم بالبطارية ولا بالكهرباء؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك. طريقة التغذية تختلف حسب الموديل، ونحب نتثبت من النسخة الموجودة قبل ما نعطيك معلومة غالطة."
+        ],
+        [
+          "customer",
+          "أنا نحب نحطو في salle de bain، يتحمّل الرطوبة؟"
+        ],
+        [
+          "agent",
+          "سؤال مهم. يلزمنا نتثبت من تصنيف مقاومة الرطوبة متاع الموديل. ما ننصحكش تركّبو في بلاصة فيها رطوبة قبل ما نتأكدوا من المواصفات."
+        ],
+        [
+          "customer",
+          "باهي، والقياس قداش؟"
+        ],
+        [
+          "agent",
+          "نجم نبعثلك الأبعاد الدقيقة متاع النسخة المتوفرة. تحب تبعثلي المساحة اللي عندك زادة باش تتثبت اللي يناسبك؟"
+        ],
+        [
+          "customer",
+          "إي، أما كان القياس مناسب نحب ناخذو."
+        ],
+        [
+          "agent",
+          "مرحبا بيك. نتثبتولك من القياس ومن مواصفات الاستعمال، وبعدها نكمّلوا الطلبية على أساس معلومات صحيحة."
+        ]
+      ]
+    },
+    {
+      "id": "TN010",
+      "product": {
+        "name": "Coussin lombaire pour chaise de bureau",
+        "price": "42 د",
+        "details": [
+          "وسادة دعم للظهر",
+          "تتحط على كرسي المكتب",
+          "الراحة تختلف من شخص لآخر",
+          "موش علاج طبي"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer asks if it cures back pain; agent avoids medical claims",
+      "customer_intent": "benefit_question",
+      "customer_satisfaction": "neutral",
+      "outcome": "considering_purchase",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، coussin lombaire هذا ينحّي وجيعة الظهر؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك. هو معمول باش يعطي دعم لمنطقة أسفل الظهر وقت القعدة، أما ما نجمش نقلك يعالج الوجيعة."
+        ],
+        [
+          "customer",
+          "نقعد برشة قدّام ordinateur، ينجم يعاون؟"
+        ],
+        [
+          "agent",
+          "ينجم يوفّرلك دعم إضافي في الكرسي، أما الراحة تختلف من شخص لآخر. زادة حاول تبدّل وضعيتك وتاخذ pauses من وقت لوقت."
+        ],
+        [
+          "customer",
+          "يتربط بالكرسي ولا يتحط برك؟"
+        ],
+        [
+          "agent",
+          "حسب التصميم متاع النسخة، نجم نأكدلك طريقة التثبيت ونبعثلك تصويرة توضّحها."
+        ],
+        [
+          "customer",
+          "باهي، ابعثلي التصويرة ونشوف."
+        ],
+        [
+          "agent",
+          "حاضر، تفضل. وإذا عندك قياس الكرسي تنجم تبعثهولي باش نشوفوا التوافق."
+        ]
+      ]
+    },
+    {
+      "id": "TN011",
+      "product": {
+        "name": "Boîte à lunch isotherme",
+        "price": "38 د",
+        "details": [
+          "علبة لحمل الماكلة",
+          "تصميم معزول حرارياً حسب الموديل",
+          "السعة والأبعاد يلزم تأكيدها من المنتج"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer is unhappy about delivery fee and abandons order",
+      "customer_intent": "purchase_then_delivery_objection",
+      "customer_satisfaction": "dissatisfied",
+      "outcome": "abandoned_due_to_delivery_cost",
+      "conversation": [
+        [
+          "customer",
+          "نحب boîte à lunch، أنا في قابس. قداش تجي مع التوصيل؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك، سومها 38 دينار. بالنسبة للتوصيل لقابس، نثبتلك في معلوم التوصيل قبل ما نأكدلك المجموع."
+        ],
+        [
+          "customer",
+          "علاش ما تحطوش معلوم التوصيل من الأول؟"
+        ],
+        [
+          "agent",
+          "معاك حق، المعلومة هاذي يلزم تكون واضحة. معلوم التوصيل يتبدّل حسب الولاية، ونعطيك الرقم الصحيح قبل تسجيل الطلب."
+        ],
+        [
+          "customer",
+          "كان التوصيل غالي ما عادش نحبها."
+        ],
+        [
+          "agent",
+          "مفهوم، ما نسجّل حتى طلبية قبل ما تعرف السعر الجملي وتوافق عليه."
+        ],
+        [
+          "customer",
+          "خليها، تو موش لازم."
+        ],
+        [
+          "agent",
+          "حاضر، ما ثماش مشكل. شكراً على اهتمامك ومرحبا بيك وقت آخر."
+        ]
+      ]
+    },
+    {
+      "id": "TN012",
+      "product": {
+        "name": "Brosse nettoyante visage électrique",
+        "price": "49 د",
+        "details": [
+          "فرشاة تنظيف للوجه",
+          "طريقة الشحن حسب النسخة",
+          "يلزم استعمالها حسب تعليمات الشركة وتجنّب الضغط القوي"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer asks about sensitive skin; agent gives cautious product guidance",
+      "customer_intent": "suitability_question",
+      "customer_satisfaction": "neutral",
+      "outcome": "customer_will_check_first",
+      "conversation": [
+        [
+          "customer",
+          "سلام، brosse visage هاذي تنجم نستعملها كل نهار؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك. طريقة الاستعمال تتبع تعليمات الشركة، وما نحبّش نعطيك عدد مرات من غير ما نتثبت من الدليل متاعها."
+        ],
+        [
+          "customer",
+          "بشرتي حساسة شوية، عادي؟"
+        ],
+        [
+          "agent",
+          "كان بشرتك حساسة، الأفضل تتثبت من تعليمات المنتج وتستشير مختص إذا عندك شك. وما تستعملهاش على جلد متهيج ولا تضغط بيها بقوة."
+        ],
+        [
+          "customer",
+          "يعني موش بالضرورة تناسب الناس الكل؟"
+        ],
+        [
+          "agent",
+          "بالضبط، موش كل منتج يناسب كل أنواع البشرة. المهم تختار على أساس تعليمات واضحة وتستعملها بحذر."
+        ],
+        [
+          "customer",
+          "باهي، نراجع الموضوع قبل ما نشري."
+        ],
+        [
+          "agent",
+          "قرار باهي، خذ راحتك. كان تحب تفاصيل تقنية على الفرشاة، مرحبا بيك."
+        ]
+      ]
+    },
+    {
+      "id": "TN013",
+      "product": {
+        "name": "Chargeur USB-C 30W",
+        "price": "34 د",
+        "details": [
+          "قدرة قصوى 30W",
+          "يلزم التثبت من توافق الهاتف والكابل",
+          "الكابل غير مشمول إلا إذا كان مذكوراً في العرض"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer asks if charger works with their phone; agent requests model",
+      "customer_intent": "compatibility_check",
+      "customer_satisfaction": "satisfied",
+      "outcome": "awaiting_phone_model",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، chargeur 30W يخدم مع Samsung؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك. ينجم يخدم مع برشة موديلات، أما التوافق وسرعة الشحن يتبدّلوا حسب موديل التليفون والبروتوكول اللي يدعمو."
+        ],
+        [
+          "customer",
+          "تليفوني A54."
+        ],
+        [
+          "agent",
+          "باهي، نثبتولك التوافق مع A54 قبل ما نأكدلك سرعة الشحن. عندك زادة câble USB-C مناسب؟"
+        ],
+        [
+          "customer",
+          "لا، الكابل يجي معاه؟"
+        ],
+        [
+          "agent",
+          "حسب العرض، الكابل موش مضمون يكون داخل العلبة. نراجعلك محتويات النسخة الموجودة."
+        ],
+        [
+          "customer",
+          "باهي، نحب نعرف قبل ما نطلب."
+        ],
+        [
+          "agent",
+          "أكيد، خير تتوضح كل التفاصيل قبل الشراء. نأكدلك التوافق ومحتويات العلبة."
+        ]
+      ]
+    },
+    {
+      "id": "TN014",
+      "product": {
+        "name": "Rideau occultant 140 x 240 cm",
+        "price": "55 د",
+        "details": [
+          "قياس 140 × 240 cm",
+          "يساعد على تقليل الضوء",
+          "درجة حجب الضوء تختلف حسب اللون والخامة",
+          "طريقة التثبيت حسب الموديل"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer asks for a feature that the product only partially provides",
+      "customer_intent": "feature_question",
+      "customer_satisfaction": "neutral",
+      "outcome": "considering_purchase",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، rideau occultant هذا يسكّر الضو الكل؟"
+        ],
+        [
+          "agent",
+          "عسلامة بيك. هو ينقص دخول الضو، أما ما نحبّش نضمنلك ظلام كامل، خاطر النتيجة تتعلّق بالخامة واللون وحتى الضوء اللي يدخل من الجوانب."
+        ],
+        [
+          "customer",
+          "أنا نحبّه للبيت، الشمس تضرب فيه الصباح."
+        ],
+        [
+          "agent",
+          "في الحالة هاذي ينجم يساعدك تنقص من الضوء، أما يلزم تشوف إذا درجة الحجب تناسبك."
+        ],
+        [
+          "customer",
+          "القياس 140 على 240؟"
+        ],
+        [
+          "agent",
+          "إي، القياس المذكور هو 140 × 240 cm. قيس الشباك متاعك قبل ما تطلب باش تتأكد اللي القياس مناسب."
+        ],
+        [
+          "customer",
+          "واضح، نعمل القياس ونرجعلك."
+        ],
+        [
+          "agent",
+          "مرحبا بيك، وكي تبعثلي القياسات نعاونك تتثبت."
+        ]
+      ]
+    },
+    {
+      "id": "TN015",
+      "product": {
+        "name": "Clavier sans fil compact",
+        "price": "65 د",
+        "details": [
+          "clavier compact sans fil",
+          "نوع الاتصال واللغة المطبوعة على الأزرار يلزم تأكيدهما حسب النسخة",
+          "التوافق حسب الجهاز"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer is in a hurry and wants concise answers",
+      "customer_intent": "quick_purchase_check",
+      "customer_satisfaction": "satisfied",
+      "outcome": "purchase_intent",
+      "conversation": [
+        [
+          "customer",
+          "سلام، clavier sans fil موجود؟"
+        ],
+        [
+          "agent",
+          "إي موجود، سومو 65 دينار."
+        ],
+        [
+          "customer",
+          "Bluetooth؟"
+        ],
+        [
+          "agent",
+          "نثبتلك من نوع الاتصال متاع النسخة الموجودة باش ما نعطيكش معلومة غالطة."
+        ],
+        [
+          "customer",
+          "يخدم مع PC؟"
+        ],
+        [
+          "agent",
+          "التوافق يتحدّد حسب نوع الاتصال والـ PC متاعك. شنوة نظام ولا موديل الجهاز؟"
+        ],
+        [
+          "customer",
+          "Windows 11."
+        ],
+        [
+          "agent",
+          "باهي، نثبتلك نوع الاتصال والتوافق مع Windows قبل تأكيد الطلب."
+        ],
+        [
+          "customer",
+          "تمام، كان متوافق ناخذ واحد."
+        ],
+        [
+          "agent",
+          "حاضر، نأكدلك المعلومة وبعد نكمّلوا."
+        ]
+      ]
+    },
+    {
+      "id": "TN016",
+      "product": {
+        "name": "Set de rangement salle de bain",
+        "price": "44 د",
+        "details": [
+          "مجموعة لتنظيم أغراض الحمّام",
+          "عدد القطع والأبعاد حسب محتوى العرض",
+          "طريقة التثبيت حسب النسخة"
+        ],
+        "delivery": "التوصيل حسب الولاية",
+        "payment": "الخلاص عند الاستلام"
+      },
+      "scenario": "Customer is suspicious of online shopping and asks about trust",
+      "customer_intent": "trust_and_delivery_questions",
+      "customer_satisfaction": "reassured",
+      "outcome": "customer_considering_order",
+      "conversation": [
+        [
+          "customer",
+          "عسلامة، نحب نسأل على set rangement، أما بصراحة نخاف نطلب من صفحات وما توصلنيش الحاجة."
+        ],
+        [
+          "agent",
+          "عسلامة بيك، نفهمك. من حقك تتثبت قبل ما تطلب."
+        ],
+        [
+          "customer",
+          "كيفاش نعرف اللي الطلبية متاعي تسجّلت؟"
+        ],
+        [
+          "agent",
+          "بعد ما تعطينا المعلومات، نأكدولك تفاصيل الطلبية والسعر الجملي قبل الإرسال."
+        ],
+        [
+          "customer",
+          "ونخلّص قبل ولا كي توصل؟"
+        ],
+        [
+          "agent",
+          "طريقة الخلاص المتوفرة للمنتج هذا هي عند الاستلام."
+        ],
+        [
+          "customer",
+          "وكان توصلني موش كيف التصويرة؟"
+        ],
+        [
+          "agent",
+          "قبل ما تطلب، نجم نوضّحلك المواصفات والتصاور المتوفرة. وبالنسبة للتبديل ولا الإرجاع، نعطيك السياسة المعتمدة متاع المحل من غير ما نوعدك بحاجة موش مؤكدة."
+        ],
+        [
+          "customer",
+          "باهي، هكا نرتاح أكثر. ابعثلي التفاصيل الكل."
+        ],
+        [
+          "agent",
+          "أكيد، نبعثلك وصف المنتج ومحتويات العرض والسعر، وبعد تقرر على راحتك."
+        ]
+      ]
+    }
+  ]
+}
