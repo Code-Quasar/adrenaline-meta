@@ -15,7 +15,11 @@ def index(request: Request):
     return templates.TemplateResponse(
         request,
         "index.html",
-        {"app_id": settings.meta_app_id, "api_version": settings.meta_graph_api_version},
+        {
+            "app_id": settings.meta_app_id,
+            "api_version": settings.meta_graph_api_version,
+            "config_id": settings.meta_login_config_id,
+        },
     )
 
 

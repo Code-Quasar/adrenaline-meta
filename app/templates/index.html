@@ -8,7 +8,24 @@
 <body>
   <h1>Meta Conversations</h1>
 
+  <fb:login-button
+    config_id="{{ config_id }}"
+    onlogin="checkLoginState();">
+  </fb:login-button>
+  <p id="status"></p>
+
   <script>
+    function checkLoginState() {
+      FB.getLoginStatus(function(response) {
+        statusChangeCallback(response);
+      });
+    }
+
+    function statusChangeCallback(response) {
+      document.getElementById('status').textContent =
+        response.status === 'connected' ? 'Connected to Facebook.' : 'Not connected.';
+    }
+
     window.fbAsyncInit = function() {
       FB.init({
         appId      : '{{ app_id }}',
