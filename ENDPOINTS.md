@@ -8,6 +8,7 @@
 | GET | `/webhook` | Meta, from the dashboard | Verifies the webhook URL. |
 | POST | `/webhook` | Meta, on each new event | Saves the event and replies to text messages. |
 | GET | `/events` | You | Shows the saved events. |
+| GET | `/conversations` | You | Returns the conversations as JSON. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
 
 ## Login flow
@@ -50,3 +51,24 @@ Meta accepts is appended to `data/replies.txt`.
   kept in memory, so they are forgotten on restart.
 - There is no conversation history: each message is answered on its own.
 - Customer messages are sent to the LLM provider.
+
+## Conversations
+
+`GET /conversations` combines the saved events and replies. It returns one
+conversation per Page and user, the most recently active first, with the messages
+oldest first (`time` is in milliseconds):
+
+```json
+[
+  {
+    "page_id": "123",
+    "user_id": "456",
+    "messages": [
+      {"from": "user", "text": "Hello", "time": 1735689600000},
+      {"from": "agent", "text": "Hi, how can I help?", "time": 1735689602000}
+    ]
+  }
+]
+```
+
+Only text messages are included. Like `/events`, it has no authentication.

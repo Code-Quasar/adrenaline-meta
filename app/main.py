@@ -11,6 +11,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import settings
+from app.conversations import get_conversations
 from app.events import read_events, save_event
 from app.replies import new_text_messages, reply_to_message
 from app.tokens import save_pages
@@ -167,6 +168,11 @@ async def receive_webhook(request: Request, background_tasks: BackgroundTasks):
 @app.get("/events")
 def show_events():
     return PlainTextResponse(read_events() or "No events yet.")
+
+
+@app.get("/conversations")
+def show_conversations():
+    return get_conversations()
 
 
 @app.get("/health")
