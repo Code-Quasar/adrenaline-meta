@@ -17,7 +17,7 @@
 
 ## Browser views
 
-Open `/` to see the counts and reach the Connections, Conversations and Events
+Open `/` to see the counts of Pages, portfolios and events, and reach the Connections, Conversations and Events
 views through the navigation bar. Reload a view to see new data. These views have
 no authentication.
 
@@ -72,28 +72,33 @@ Meta accepts is appended to `data/replies.txt`.
 
 ## Conversations
 
-`GET /conversations` combines the saved events and replies. It returns one
-conversation per Page and user, the most recently active first, with the messages
-oldest first (`time` is in milliseconds):
+`GET /conversations` fetches the Messenger conversations of every connected Page
+from Facebook, the most recently active first (`updated_time` is in
+milliseconds). It does not depend on the webhook, so it also works while the app
+is unpublished. `can_reply` is `false` when Meta no longer accepts a reply. A
+Page that cannot be read is listed in `errors`.
 
 ```json
-[
-  {
-    "page_id": "123",
-    "user_id": "456",
-    "messages": [
-      {"from": "user", "text": "Hello", "time": 1735689600000},
-      {"from": "agent", "text": "Hi, how can I help?", "time": 1735689602000}
-    ]
-  }
-]
+{
+  "conversations": [
+    {
+      "page_id": "123",
+      "conversation_id": "t_789",
+      "user_id": "456",
+      "user_name": "Jane Doe",
+      "updated_time": 1735689600000,
+      "snippet": "Hello",
+      "message_count": 3,
+      "can_reply": true
+    }
+  ],
+  "errors": []
+}
 ```
 
-Open `GET /conversations/view` to read the same data as a chat page (times are in
-the server's local time). Reload it to see new messages.
-
-Only text messages are included. Like `/events`, these endpoints have no
-authentication.
+Open `GET /conversations/view` to read the same data as a page (times are in the
+server's local time). Reload it to see new messages. Like `/events`, these
+endpoints have no authentication.
 
 ## Connections
 

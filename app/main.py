@@ -32,7 +32,6 @@ def render_index(request: Request, status: str = "", status_code: int = 200):
     counts = {
         "pages": sum(len(group["pages"]) for group in connections),
         "portfolios": len(connections),
-        "conversations": len(get_conversations()),
         "events": len(list_events()),
     }
     return templates.TemplateResponse(
@@ -287,15 +286,21 @@ def view_events(request: Request):
 
 @app.get("/conversations")
 def show_conversations():
-    return get_conversations()
+    conversations, errors = get_conversations()
+    return {"conversations": conversations, "errors": errors}
 
 
 @app.get("/conversations/view")
 def view_conversations(request: Request):
+    conversations, errors = get_conversations()
     return templates.TemplateResponse(
         request,
         "conversations.html",
-        {"conversations": get_conversations(), "page_names": page_names()},
+        {
+            "conversations": conversations,
+            "errors": errors,
+            "page_names": page_names(),
+        },
     )
 
 

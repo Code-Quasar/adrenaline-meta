@@ -2,17 +2,16 @@
 {% block title %}Conversations{% endblock %}
 {% block content %}
   <h1>Conversations</h1>
+  {% for error in errors %}
+    <p class="error">Page {{ page_names.get(error.page_id, error.page_id) }}: {{ error.error }}</p>
+  {% endfor %}
   {% for conversation in conversations %}
     <section>
-      <h2>Page {{ page_names.get(conversation.page_id, conversation.page_id) }} · User {{ conversation.user_id }}</h2>
-      {% for message in conversation.messages %}
-        <div class="message {{ message.from }}">
-          <div class="text">{{ message.text }}</div>
-          <small>{{ message.from }} · {{ message.time | datetime }}</small>
-        </div>
-      {% endfor %}
+      <h2>{{ conversation.user_name }} · Page {{ page_names.get(conversation.page_id, conversation.page_id) }}</h2>
+      <div class="text">{{ conversation.snippet }}</div>
+      <small>{{ conversation.message_count }} message(s) · {{ conversation.updated_time | datetime }}{% if not conversation.can_reply %} · reply window closed{% endif %}</small>
     </section>
   {% else %}
-    <p>No conversations yet.</p>
+    {% if not errors %}<p>No conversations yet.</p>{% endif %}
   {% endfor %}
 {% endblock %}
