@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import secrets
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -20,6 +21,9 @@ STATE_COOKIE = "oauth_state"
 
 app = FastAPI()
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+templates.env.filters["datetime"] = lambda ms: (
+    f"{datetime.fromtimestamp(ms / 1000):%Y-%m-%d %H:%M}"
+)
 
 
 def render_index(request: Request, status: str = "", status_code: int = 200):
@@ -173,6 +177,13 @@ def show_events():
 @app.get("/conversations")
 def show_conversations():
     return get_conversations()
+
+
+@app.get("/conversations/view")
+def view_conversations(request: Request):
+    return templates.TemplateResponse(
+        request, "conversations.html", {"conversations": get_conversations()}
+    )
 
 
 @app.get("/health")

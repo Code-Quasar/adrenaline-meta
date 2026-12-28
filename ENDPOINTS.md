@@ -9,6 +9,7 @@
 | POST | `/webhook` | Meta, on each new event | Saves the event and replies to text messages. |
 | GET | `/events` | You | Shows the saved events. |
 | GET | `/conversations` | You | Returns the conversations as JSON. |
+| GET | `/conversations/view` | You | Shows the conversations as a chat page. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
 
 ## Login flow
@@ -71,4 +72,8 @@ oldest first (`time` is in milliseconds):
 ]
 ```
 
-Only text messages are included. Like `/events`, it has no authentication.
+Open `GET /conversations/view` to read the same data as a chat page (times are in
+the server's local time). Reload it to see new messages.
+
+Only text messages are included. Like `/events`, these endpoints have no
+authentication.
