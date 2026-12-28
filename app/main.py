@@ -1,3 +1,6 @@
+import hashlib
+import hmac
+import json
 import secrets
 from pathlib import Path
 from urllib.parse import urlencode
@@ -8,6 +11,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import settings
+from app.events import save_event
 from app.tokens import save_pages
 
 STATE_COOKIE = "oauth_state"
@@ -139,6 +143,20 @@ def verify_webhook(
     if mode != "subscribe" or not token_matches:
         return PlainTextResponse("Verification failed.", 403)
     return PlainTextResponse(challenge)
+
+
+@app.post("/webhook")
+async def receive_webhook(request: Request):
+    body = await request.body()
+    # Meta signs the raw body with the app secret.
+    expected = "sha256=" + hmac.new(
+        settings.meta_app_secret.encode(), body, hashlib.sha256
+    ).hexdigest()
+    signature = request.headers.get("X-Hub-Signature-256", "")
+    if not hmac.compare_digest(signature.encode(), expected.encode()):
+        return PlainTextResponse("Invalid signature.", 403)
+    save_event(json.loads(body))
+    return PlainTextResponse("EVENT_RECEIVED")
 
 
 @app.get("/health")
