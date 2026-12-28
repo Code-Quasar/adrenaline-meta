@@ -24,3 +24,13 @@ def save_pages(pages: list[dict]) -> None:
         with os.fdopen(fd, "w", encoding="utf-8") as file:
             file.write("".join(f"{line}\n" for line in lines.values()))
         temporary.replace(TOKENS_FILE)
+
+
+def get_page_token(page_id: str) -> str | None:
+    if not TOKENS_FILE.exists():
+        return None
+    for line in TOKENS_FILE.read_text(encoding="utf-8").splitlines():
+        parts = line.split(" | ")
+        if len(parts) == 3 and parts[0] == page_id:
+            return parts[2]
+    return None
