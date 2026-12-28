@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     meta_app_id: str = Field(min_length=1)
+    meta_app_secret: str = Field(min_length=1)
     meta_login_config_id: str = Field(min_length=1)
     meta_graph_api_version: str = Field(min_length=1)
 
