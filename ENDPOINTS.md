@@ -6,7 +6,7 @@
 | GET | `/login` | Login button | Redirects to Facebook Login for Business. |
 | GET | `/auth/callback` | Meta, after login | Gets the Page tokens, saves them and subscribes the Pages. |
 | GET | `/webhook` | Meta, from the dashboard | Verifies the webhook URL. |
-| POST | `/webhook` | Meta, on each new event | Saves the event. |
+| POST | `/webhook` | Meta, on each new event | Saves the event and replies to text messages. |
 | GET | `/events` | You | Shows the saved events. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
 
@@ -38,3 +38,14 @@ object per line, and returns `200`.
 Open `GET /events` to read the saved events (refresh to see new ones). It has no
 authentication: anyone who knows the public URL can read the messages, so use it
 for development only.
+
+## Automatic replies
+
+After returning `200`, the app sends each customer text message to the LLM set by
+`LLM_API_URL`, `LLM_API_KEY` and `LLM_MODEL`, then sends the answer back from the
+same Page. No reply is sent if one of these settings is empty.
+
+- Echoes, non-text messages and repeated message IDs are ignored. The IDs are
+  kept in memory, so they are forgotten on restart.
+- There is no conversation history: each message is answered on its own.
+- Customer messages are sent to the LLM provider.

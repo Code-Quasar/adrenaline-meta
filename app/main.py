@@ -6,12 +6,13 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import httpx
-from fastapi import FastAPI, Query, Request
+from fastapi import BackgroundTasks, FastAPI, Query, Request
 from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import settings
 from app.events import read_events, save_event
+from app.replies import new_text_messages, reply_to_message
 from app.tokens import save_pages
 
 STATE_COOKIE = "oauth_state"
@@ -146,7 +147,7 @@ def verify_webhook(
 
 
 @app.post("/webhook")
-async def receive_webhook(request: Request):
+async def receive_webhook(request: Request, background_tasks: BackgroundTasks):
     body = await request.body()
     # Meta signs the raw body with the app secret.
     expected = "sha256=" + hmac.new(
@@ -155,7 +156,11 @@ async def receive_webhook(request: Request):
     signature = request.headers.get("X-Hub-Signature-256", "")
     if not hmac.compare_digest(signature.encode(), expected.encode()):
         return PlainTextResponse("Invalid signature.", 403)
-    save_event(json.loads(body))
+    event = json.loads(body)
+    save_event(event)
+    # Reply after responding: Meta expects a fast 200.
+    for message in new_text_messages(event):
+        background_tasks.add_task(reply_to_message, *message)
     return PlainTextResponse("EVENT_RECEIVED")
 
 
