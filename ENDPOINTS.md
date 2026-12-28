@@ -75,8 +75,9 @@ these files to change what the agent sells and how it talks; no restart is neede
 
 - Echoes, non-text messages and repeated message IDs are ignored. The IDs are
   kept in memory, so they are forgotten on restart.
-- Automatic replies use no conversation history: each message is answered on its
-  own.
+- An automatic reply uses the last 30 saved messages with that customer: what
+  the app received and what it sent. Messages typed by hand in Facebook are not
+  included.
 - Customer messages are sent to the LLM provider.
 
 ## Conversations
