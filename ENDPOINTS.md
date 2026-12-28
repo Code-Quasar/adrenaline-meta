@@ -7,6 +7,7 @@
 | GET | `/auth/callback` | Meta, after login | Gets the Page tokens, saves them and subscribes the Pages. |
 | GET | `/webhook` | Meta, from the dashboard | Verifies the webhook URL. |
 | POST | `/webhook` | Meta, on each new event | Saves the event. |
+| GET | `/events` | You | Shows the saved events. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
 
 ## Login flow
@@ -33,3 +34,7 @@ Meta sends each event to `POST /webhook`. The app checks the
 `X-Hub-Signature-256` header against `META_APP_SECRET` and returns `403` if it
 does not match. Otherwise it appends the event to `data/events.txt`, one JSON
 object per line, and returns `200`.
+
+Open `GET /events` to read the saved events (refresh to see new ones). It has no
+authentication: anyone who knows the public URL can read the messages, so use it
+for development only.

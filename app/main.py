@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import settings
-from app.events import save_event
+from app.events import read_events, save_event
 from app.tokens import save_pages
 
 STATE_COOKIE = "oauth_state"
@@ -157,6 +157,11 @@ async def receive_webhook(request: Request):
         return PlainTextResponse("Invalid signature.", 403)
     save_event(json.loads(body))
     return PlainTextResponse("EVENT_RECEIVED")
+
+
+@app.get("/events")
+def show_events():
+    return PlainTextResponse(read_events() or "No events yet.")
 
 
 @app.get("/health")
