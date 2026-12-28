@@ -1,9 +1,9 @@
 import threading
 from pathlib import Path
 
-from app.tokens import list_pages
+from app.core.tokens import list_pages
 
-PORTFOLIOS_FILE = Path(__file__).parent.parent / "data" / "portfolios.txt"
+PORTFOLIOS_FILE = Path(__file__).parent.parent.parent / "data" / "portfolios.txt"
 _lock = threading.Lock()
 
 

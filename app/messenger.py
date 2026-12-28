@@ -1,7 +1,6 @@
-import httpx
-
-from app.config import settings
-from app.tokens import get_page_token
+from app.core import graph
+from app.core.graph import GraphError
+from app.core.tokens import get_page_token
 
 MAX_TEXT_LENGTH = 2000  # Messenger rejects longer messages
 
@@ -18,23 +17,16 @@ def send_error(page_id: str, recipient_id: str, text: str) -> str | None:
         print(f"No token for Page {page_id}: reply not sent", flush=True)
         return "No token for this Page."
     try:
-        response = httpx.post(
-            f"https://graph.facebook.com/{settings.meta_graph_api_version}/{page_id}/messages",
-            headers={"Authorization": f"Bearer {token}"},
+        graph.post(
+            f"{page_id}/messages",
+            token,
             json={
                 "recipient": {"id": recipient_id},
                 "messaging_type": "RESPONSE",
                 "message": {"text": text[:MAX_TEXT_LENGTH]},
             },
         )
-    except httpx.HTTPError as error:
-        print(f"Sending from Page {page_id} failed: {type(error).__name__}", flush=True)
-        return type(error).__name__
-    if response.is_error:
-        print(f"Sending from Page {page_id} failed: {response.text}", flush=True)
-    if response.is_success:
-        return None
-    try:
-        return response.json()["error"]["message"]
-    except (ValueError, KeyError, TypeError):
-        return f"HTTP {response.status_code}"
+    except GraphError as error:
+        print(f"Sending from Page {page_id} failed: {error}", flush=True)
+        return str(error)
+    return None

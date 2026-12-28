@@ -2,7 +2,7 @@ import os
 import threading
 from pathlib import Path
 
-TOKENS_FILE = Path(__file__).parent.parent / "data" / "tokens.txt"
+TOKENS_FILE = Path(__file__).parent.parent.parent / "data" / "tokens.txt"
 BUSINESS_TOKENS_FILE = TOKENS_FILE.with_name("business_tokens.txt")
 _lock = threading.Lock()
 
@@ -68,3 +68,7 @@ def list_pages() -> list[dict]:
         for parts in (line.split(" | ") for line in lines)
         if len(parts) == 3
     ]
+
+
+def page_names() -> dict[str, str]:
+    return {page["page_id"]: page["name"] for page in list_pages()}

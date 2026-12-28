@@ -4,9 +4,9 @@ from pathlib import Path
 import httpx2
 from openai import APIError, APIStatusError, OpenAI
 
-from app.config import settings
+from app.core.config import settings
 
-PROMPTS_DIR = Path(__file__).parent.parent / "prompts"
+PROMPTS_DIR = Path(__file__).parent.parent.parent / "prompts"
 # The server's default is the whole context window, which leaves no room for the prompt.
 MAX_REPLY_TOKENS = 4096
 

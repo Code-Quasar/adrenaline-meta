@@ -3,7 +3,7 @@ import os
 import time
 from pathlib import Path
 
-EVENTS_FILE = Path(__file__).parent.parent / "data" / "events.txt"
+EVENTS_FILE = Path(__file__).parent.parent.parent / "data" / "events.txt"
 REPLIES_FILE = EVENTS_FILE.with_name("replies.txt")
 
 

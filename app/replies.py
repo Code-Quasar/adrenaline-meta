@@ -1,7 +1,7 @@
 import json
 
-from app.events import REPLIES_FILE, list_events, read_json_lines, save_reply
-from app.llm import generate_reply
+from app.core.events import REPLIES_FILE, list_events, read_json_lines, save_reply
+from app.core.llm import generate_reply
 from app.messenger import MAX_TEXT_LENGTH, send_message
 
 HISTORY_LIMIT = 30

@@ -1,40 +1,11 @@
 import re
 from datetime import datetime
 
-import httpx
-
-from app.config import settings
-from app.tokens import get_page_token, list_pages
+from app.core.graph import GraphError, get, get_all
+from app.core.tokens import get_page_token, list_pages
 
 CONVERSATION_ID = re.compile(r"[\w=-]+", re.ASCII)
 MESSAGE_LIMIT = 30
-
-
-class GraphError(Exception):
-    """A Graph request failed. The message is safe to show: it has no token."""
-
-
-def graph_get(url: str, token: str, params: dict | None = None) -> dict:
-    try:
-        response = httpx.get(
-            url, params=params, headers={"Authorization": f"Bearer {token}"}
-        )
-        response.raise_for_status()
-        return response.json()
-    except httpx.HTTPStatusError as error:
-        print(f"Meta request failed: {error.response.text}", flush=True)
-        try:
-            detail = error.response.json()["error"]["message"]
-        except (ValueError, KeyError, TypeError):
-            detail = f"HTTP {error.response.status_code}"
-        raise GraphError(detail) from None
-    except (httpx.HTTPError, ValueError) as error:
-        # The exception message may contain a URL with the token.
-        raise GraphError(type(error).__name__) from None
-
-
-def graph_url(path: str) -> str:
-    return f"https://graph.facebook.com/{settings.meta_graph_api_version}/{path}"
 
 
 def milliseconds(iso_time: str) -> int:
@@ -48,30 +19,25 @@ def customer_of(conversation: dict, page_id: str) -> dict:
 
 def list_page_conversations(page_id: str, token: str) -> list[dict]:
     conversations = []
-    url = graph_url(f"{page_id}/conversations")
     params = {
         "platform": "messenger",
         "fields": "participants,updated_time,snippet,message_count,can_reply",
         "limit": 100,
     }
-    while url:
-        body = graph_get(url, token, params)
-        for item in body["data"]:
-            customer = customer_of(item, page_id)
-            conversations.append(
-                {
-                    "page_id": page_id,
-                    "conversation_id": item["id"],
-                    "user_id": customer.get("id"),
-                    "user_name": customer.get("name", "unknown"),
-                    "updated_time": milliseconds(item["updated_time"]),
-                    "snippet": item.get("snippet", ""),
-                    "message_count": item.get("message_count"),
-                    "can_reply": item.get("can_reply", False),
-                }
-            )
-        # The "next" URL already carries the query parameters.
-        url, params = body.get("paging", {}).get("next"), None
+    for item in get_all(f"{page_id}/conversations", token, params):
+        customer = customer_of(item, page_id)
+        conversations.append(
+            {
+                "page_id": page_id,
+                "conversation_id": item["id"],
+                "user_id": customer.get("id"),
+                "user_name": customer.get("name", "unknown"),
+                "updated_time": milliseconds(item["updated_time"]),
+                "snippet": item.get("snippet", ""),
+                "message_count": item.get("message_count"),
+                "can_reply": item.get("can_reply", False),
+            }
+        )
     return conversations
 
 
@@ -85,7 +51,7 @@ def get_conversation(page_id: str, conversation_id: str) -> dict | None:
         "participants,can_reply,"
         f"messages.limit({MESSAGE_LIMIT}){{message,from,created_time}}"
     )
-    body = graph_get(graph_url(conversation_id), token, {"fields": fields})
+    body = get(conversation_id, token, {"fields": fields})
     participants = body.get("participants", {}).get("data", [])
     if not any(p["id"] == page_id for p in participants):
         return None
