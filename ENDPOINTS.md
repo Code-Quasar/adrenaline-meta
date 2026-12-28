@@ -4,7 +4,7 @@
 |---|---|---|---|
 | GET | `/` | Business user | Shows the page with the login button. |
 | GET | `/login` | Login button | Redirects to Facebook Login for Business. |
-| GET | `/auth/callback` | Meta, after login | Gets the Page tokens, saves them and subscribes the Pages. |
+| GET | `/auth/callback` | Meta, after login | Gets the login and Page tokens, saves them and subscribes the Pages. |
 | GET | `/webhook` | Meta, from the dashboard | Verifies the webhook URL. |
 | POST | `/webhook` | Meta, on each new event | Saves the event and replies to text messages. |
 | GET | `/events` | You | Shows the saved events. |
@@ -20,10 +20,15 @@
 3. Facebook redirects to `/auth/callback` with a `code` and the `state`.
 4. The app checks the `state`, then exchanges the `code` for an access token.
 5. It fetches the shared Pages and their tokens, and saves them in `data/tokens.txt`.
-6. It saves the business portfolio of each Page in `data/portfolios.txt`. This
+6. It saves the login token in `data/business_tokens.txt`, one
+   `owner_id | portfolio_ids | token` line per login, and prints the token type
+   and granted scopes (not the token) in the server terminal.
+7. It saves the business portfolio of each Page in `data/portfolios.txt`. This
    needs the `business_management` permission in the Login for Business
-   configuration; without it the login still works.
-7. It subscribes each Page to the `messages` events.
+   configuration; without it the login still works. With a system user token, a
+   Page with no `business` field is listed under the portfolio that connected it
+   (`client_business_id`), even if another portfolio owns the Page.
+8. It subscribes each Page to the `messages` events.
 
 `/auth/callback` must be set as `META_REDIRECT_URI` in `.env` and listed in
 **Valid OAuth Redirect URIs** in the Meta app.

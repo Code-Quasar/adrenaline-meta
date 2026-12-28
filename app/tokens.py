@@ -3,27 +3,49 @@ import threading
 from pathlib import Path
 
 TOKENS_FILE = Path(__file__).parent.parent / "data" / "tokens.txt"
+BUSINESS_TOKENS_FILE = TOKENS_FILE.with_name("business_tokens.txt")
 _lock = threading.Lock()
 
 
-def save_pages(pages: list[dict]) -> None:
-    """Store one `page_id | page_name | page_token` line per Page."""
+def _clean(text: str) -> str:
+    return " ".join(text.replace("|", "/").split())
+
+
+def _save_lines(path: Path, new_lines: dict[str, str]) -> None:
+    """Add or replace lines, identified by their first field."""
     with _lock:
         lines = {}
-        if TOKENS_FILE.exists():
-            for line in TOKENS_FILE.read_text(encoding="utf-8").splitlines():
+        if path.exists():
+            for line in path.read_text(encoding="utf-8").splitlines():
                 lines[line.split(" | ", 1)[0]] = line
-        for page in pages:
-            name = " ".join(page["name"].replace("|", "/").split())
-            lines[page["id"]] = f"{page['id']} | {name} | {page['access_token']}"
+        lines.update(new_lines)
 
-        TOKENS_FILE.parent.mkdir(exist_ok=True)
-        temporary = TOKENS_FILE.with_suffix(".tmp")
+        path.parent.mkdir(exist_ok=True)
+        temporary = path.with_suffix(".tmp")
         # Owner-only permissions: the file holds secrets.
         fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as file:
             file.write("".join(f"{line}\n" for line in lines.values()))
-        temporary.replace(TOKENS_FILE)
+        temporary.replace(path)
+
+
+def save_pages(pages: list[dict]) -> None:
+    """Store one `page_id | page_name | page_token` line per Page."""
+    _save_lines(
+        TOKENS_FILE,
+        {
+            page["id"]: f"{page['id']} | {_clean(page['name'])} | {page['access_token']}"
+            for page in pages
+        },
+    )
+
+
+def save_business_token(owner_id: str, portfolios: list[dict], token: str) -> None:
+    """Store one `owner_id | portfolio_ids | token` line per login identity."""
+    ids = ",".join(portfolio["id"] for portfolio in portfolios) or "unknown"
+    _save_lines(
+        BUSINESS_TOKENS_FILE, {owner_id: f"{owner_id} | {_clean(ids)} | {token}"}
+    )
 
 
 def get_page_token(page_id: str) -> str | None:

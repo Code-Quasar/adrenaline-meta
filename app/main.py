@@ -16,7 +16,7 @@ from app.connections import get_connections, save_portfolios
 from app.conversations import get_conversations
 from app.events import read_events, save_event
 from app.replies import new_text_messages, reply_to_message
-from app.tokens import save_pages
+from app.tokens import save_business_token, save_pages
 
 STATE_COOKIE = "oauth_state"
 
@@ -61,16 +61,89 @@ def subscribe_page(page: dict) -> bool:
     return response.is_success
 
 
-def fetch_portfolios(user_token: str) -> None:
-    """Save which business portfolio owns each Page, without failing the login."""
+def graph_get(path: str, token: str, **params) -> dict:
+    response = httpx.get(
+        f"https://graph.facebook.com/{settings.meta_graph_api_version}/{path}",
+        params=params,
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    response.raise_for_status()
+    return response.json()
+
+
+def try_lookup(label: str, lookup):
+    """Run an optional Graph lookup: return None instead of failing the login."""
     try:
-        save_portfolios(get_pages(user_token, fields="id,business"))
+        return lookup()
     except httpx.HTTPStatusError as error:
-        # Needs the business_management permission.
-        print(f"Portfolio lookup failed: {error.response.text}", flush=True)
-    except httpx.HTTPError as error:
+        print(f"{label} failed: {error.response.text}", flush=True)
+    except (httpx.HTTPError, ValueError, KeyError) as error:
         # The message may contain a URL with the token.
-        print(f"Portfolio lookup failed: {type(error).__name__}", flush=True)
+        print(f"{label} failed: {type(error).__name__}", flush=True)
+    return None
+
+
+def save_login_token(user_token: str) -> dict | None:
+    """Save the business login token.
+
+    Return the portfolio that connected, if it is a system user token.
+    """
+    info = try_lookup(
+        "Token inspection",
+        lambda: graph_get(
+            "debug_token",
+            f"{settings.meta_app_id}|{settings.meta_app_secret}",
+            input_token=user_token,
+        )["data"],
+    ) or {}
+    token_type = info.get("type", "unknown")
+    scopes = ", ".join(info.get("scopes", [])) or "unknown"
+    print(f"Login token type: {token_type}, scopes: {scopes}", flush=True)
+
+    client_portfolio = None
+    if token_type == "SYSTEM_USER":
+        business_id = try_lookup(
+            "Portfolio ID lookup",
+            lambda: graph_get("me", user_token, fields="client_business_id")[
+                "client_business_id"
+            ],
+        )
+        if business_id:
+            # The name needs the business_management permission.
+            client_portfolio = try_lookup(
+                "Portfolio name lookup",
+                lambda: graph_get(business_id, user_token, fields="id,name"),
+            ) or {"id": business_id, "name": "unknown"}
+        portfolios = [client_portfolio] if client_portfolio else []
+    else:
+        portfolios = (
+            try_lookup(
+                "Portfolio list lookup",
+                lambda: graph_get("me/businesses", user_token, fields="id,name")["data"],
+            )
+            or []
+        )
+
+    owner_id = info.get("user_id") or hashlib.sha256(user_token.encode()).hexdigest()
+    save_business_token(owner_id, portfolios, user_token)
+    return client_portfolio
+
+
+def fetch_portfolios(
+    user_token: str, pages: list[dict], client_portfolio: dict | None
+) -> None:
+    """Save which business portfolio each Page belongs to."""
+    # Needs the business_management permission.
+    owners = try_lookup(
+        "Portfolio lookup", lambda: get_pages(user_token, fields="id,business")
+    )
+    if client_portfolio:
+        owners = [
+            {"id": page["id"], "business": page.get("business") or client_portfolio}
+            for page in owners or pages
+        ]
+    if owners:
+        save_portfolios(owners)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -137,9 +210,11 @@ def auth_callback(
         print(f"Meta request failed: {error.response.text}", flush=True)
         return render_index(request, "Connection failed.", 502)
 
+    client_portfolio = save_login_token(user_token)
+
     if pages:
         save_pages(pages)
-        fetch_portfolios(user_token)
+        fetch_portfolios(user_token, pages, client_portfolio)
         status = f"Connected {len(pages)} Page(s)."
         failed = [page["name"] for page in pages if not subscribe_page(page)]
         if failed:
