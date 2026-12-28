@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Conversation{% endblock %}
+{% block content %}
+  <p><a href="/conversations/view">← All conversations</a></p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% if conversation %}
+    <h1>{{ conversation.user_name }}</h1>
+    <p><small>Page {{ page_names.get(conversation.page_id, conversation.page_id) }}{% if not conversation.can_reply %} · reply window closed{% endif %}</small></p>
+    {% for message in conversation.messages %}
+      <div class="message {{ 'agent' if message.from_page else 'user' }}">
+        <div class="text">{{ message.text or "(no text)" }}</div>
+        <small>{{ message.time | datetime }}</small>
+      </div>
+    {% else %}
+      <p>No messages.</p>
+    {% endfor %}
+  {% endif %}
+{% endblock %}

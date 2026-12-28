@@ -13,7 +13,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.config import settings
 from app.connections import get_connections, save_portfolios
-from app.conversations import get_conversations
+from app.conversations import GraphError, get_conversation, get_conversations
 from app.events import list_events, read_events, save_event
 from app.replies import new_text_messages, reply_to_message
 from app.tokens import list_pages, save_business_token, save_pages
@@ -301,6 +301,27 @@ def view_conversations(request: Request):
             "errors": errors,
             "page_names": page_names(),
         },
+    )
+
+
+@app.get("/conversations/view/{page_id}/{conversation_id}")
+def view_conversation(request: Request, page_id: str, conversation_id: str):
+    conversation, error, status_code = None, None, 200
+    try:
+        conversation = get_conversation(page_id, conversation_id)
+        if not conversation:
+            error, status_code = "Conversation not found.", 404
+    except GraphError as failure:
+        error, status_code = str(failure), 502
+    return templates.TemplateResponse(
+        request,
+        "conversation.html",
+        {
+            "conversation": conversation,
+            "error": error,
+            "page_names": page_names(),
+        },
+        status_code=status_code,
     )
 
 

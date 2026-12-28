@@ -6,11 +6,11 @@
     <p class="error">Page {{ page_names.get(error.page_id, error.page_id) }}: {{ error.error }}</p>
   {% endfor %}
   {% for conversation in conversations %}
-    <section>
+    <a class="card" href="/conversations/view/{{ conversation.page_id }}/{{ conversation.conversation_id }}">
       <h2>{{ conversation.user_name }} · Page {{ page_names.get(conversation.page_id, conversation.page_id) }}</h2>
       <div class="text">{{ conversation.snippet }}</div>
       <small>{{ conversation.message_count }} message(s) · {{ conversation.updated_time | datetime }}{% if not conversation.can_reply %} · reply window closed{% endif %}</small>
-    </section>
+    </a>
   {% else %}
     {% if not errors %}<p>No conversations yet.</p>{% endif %}
   {% endfor %}

@@ -10,7 +10,8 @@
 | GET | `/events` | You | Shows the saved events. |
 | GET | `/events/view` | You | Shows the events as a list. |
 | GET | `/conversations` | You | Returns the conversations as JSON. |
-| GET | `/conversations/view` | You | Shows the conversations as a chat page. |
+| GET | `/conversations/view` | You | Lists the conversations; each one opens its discussion. |
+| GET | `/conversations/view/{page_id}/{conversation_id}` | You | Shows the messages of one conversation. |
 | GET | `/connections` | You | Returns the connected business portfolios and Pages. |
 | GET | `/connections/view` | You | Shows the portfolios and Pages. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
@@ -99,6 +100,10 @@ Page that cannot be read is listed in `errors`.
 Open `GET /conversations/view` to read the same data as a page (times are in the
 server's local time). Reload it to see new messages. Like `/events`, these
 endpoints have no authentication.
+
+`/conversations/view/{page_id}/{conversation_id}` shows the last 30 messages of a
+conversation, oldest first, with the Page's messages on the right. Like the other
+views, it has no authentication.
 
 ## Connections
 

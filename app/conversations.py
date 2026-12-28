@@ -1,9 +1,13 @@
+import re
 from datetime import datetime
 
 import httpx
 
 from app.config import settings
 from app.tokens import get_page_token, list_pages
+
+CONVERSATION_ID = re.compile(r"[\w=-]+", re.ASCII)
+MESSAGE_LIMIT = 30
 
 
 class GraphError(Exception):
@@ -69,6 +73,40 @@ def list_page_conversations(page_id: str, token: str) -> list[dict]:
         # The "next" URL already carries the query parameters.
         url, params = body.get("paging", {}).get("next"), None
     return conversations
+
+
+def get_conversation(page_id: str, conversation_id: str) -> dict | None:
+    """Return a Page's conversation with its last messages, oldest first."""
+    token = get_page_token(page_id)
+    # The ID goes into the Graph URL, so reject anything that could change it.
+    if not token or not CONVERSATION_ID.fullmatch(conversation_id):
+        return None
+    fields = (
+        "participants,can_reply,"
+        f"messages.limit({MESSAGE_LIMIT}){{message,from,created_time}}"
+    )
+    body = graph_get(graph_url(conversation_id), token, {"fields": fields})
+    participants = body.get("participants", {}).get("data", [])
+    if not any(p["id"] == page_id for p in participants):
+        return None
+    customer = customer_of(body, page_id)
+    # Graph returns the newest message first.
+    messages = [
+        {
+            "from_page": message["from"]["id"] == page_id,
+            "text": message.get("message", ""),
+            "time": milliseconds(message["created_time"]),
+        }
+        for message in reversed(body.get("messages", {}).get("data", []))
+    ]
+    return {
+        "page_id": page_id,
+        "conversation_id": conversation_id,
+        "user_id": customer.get("id"),
+        "user_name": customer.get("name", "unknown"),
+        "can_reply": body.get("can_reply", False),
+        "messages": messages,
+    }
 
 
 def get_conversations() -> tuple[list[dict], list[dict]]:
