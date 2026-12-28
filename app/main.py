@@ -12,6 +12,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import settings
+from app.connections import save_portfolios
 from app.conversations import get_conversations
 from app.events import read_events, save_event
 from app.replies import new_text_messages, reply_to_message
@@ -32,10 +33,10 @@ def render_index(request: Request, status: str = "", status_code: int = 200):
     )
 
 
-def get_pages(user_token: str) -> list[dict]:
+def get_pages(user_token: str, fields: str = "id,name,access_token") -> list[dict]:
     pages = []
     url = f"https://graph.facebook.com/{settings.meta_graph_api_version}/me/accounts"
-    params = {"fields": "id,name,access_token", "limit": 100}
+    params = {"fields": fields, "limit": 100}
     while url:
         response = httpx.get(
             url, params=params, headers={"Authorization": f"Bearer {user_token}"}
@@ -58,6 +59,18 @@ def subscribe_page(page: dict) -> bool:
     if response.is_error:
         print(f"Subscription of Page {page['id']} failed: {response.text}", flush=True)
     return response.is_success
+
+
+def fetch_portfolios(user_token: str) -> None:
+    """Save which business portfolio owns each Page, without failing the login."""
+    try:
+        save_portfolios(get_pages(user_token, fields="id,business"))
+    except httpx.HTTPStatusError as error:
+        # Needs the business_management permission.
+        print(f"Portfolio lookup failed: {error.response.text}", flush=True)
+    except httpx.HTTPError as error:
+        # The message may contain a URL with the token.
+        print(f"Portfolio lookup failed: {type(error).__name__}", flush=True)
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -117,7 +130,8 @@ def auth_callback(
             },
         )
         response.raise_for_status()
-        pages = get_pages(response.json()["access_token"])
+        user_token = response.json()["access_token"]
+        pages = get_pages(user_token)
     except httpx.HTTPStatusError as error:
         # Log the body only: the exception message contains the URL and its secrets.
         print(f"Meta request failed: {error.response.text}", flush=True)
@@ -125,6 +139,7 @@ def auth_callback(
 
     if pages:
         save_pages(pages)
+        fetch_portfolios(user_token)
         status = f"Connected {len(pages)} Page(s)."
         failed = [page["name"] for page in pages if not subscribe_page(page)]
         if failed:

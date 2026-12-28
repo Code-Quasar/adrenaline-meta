@@ -19,7 +19,10 @@
 3. Facebook redirects to `/auth/callback` with a `code` and the `state`.
 4. The app checks the `state`, then exchanges the `code` for an access token.
 5. It fetches the shared Pages and their tokens, and saves them in `data/tokens.txt`.
-6. It subscribes each Page to the `messages` events.
+6. It saves the business portfolio of each Page in `data/portfolios.txt`. This
+   needs the `business_management` permission in the Login for Business
+   configuration; without it the login still works.
+7. It subscribes each Page to the `messages` events.
 
 `/auth/callback` must be set as `META_REDIRECT_URI` in `.env` and listed in
 **Valid OAuth Redirect URIs** in the Meta app.
