@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+  <h1>Events</h1>
+  {% for event in events %}
+    <section>
+      <h2>Page {{ page_names.get(event.page_id, event.page_id or "unknown") }} · Sender {{ event.sender_id or "unknown" }}</h2>
+      <div class="text">{{ event.text or "(no text)" }}</div>
+      <small>{% if event.time %}{{ event.time | datetime }}{% else %}unknown time{% endif %}</small>
+      <details>
+        <summary>Raw JSON</summary>
+        <pre>{{ event.raw }}</pre>
+      </details>
+    </section>
+  {% else %}
+    <p>No events yet.</p>
+  {% endfor %}
+{% endblock %}

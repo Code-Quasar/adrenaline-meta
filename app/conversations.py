@@ -1,13 +1,4 @@
-import json
-from pathlib import Path
-
 from app import events
-
-
-def _read_json_lines(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
 def get_conversations() -> list[dict]:
@@ -15,7 +6,7 @@ def get_conversations() -> list[dict]:
     conversations: dict[tuple[str, str], list[dict]] = {}
     seen_message_ids = set()
 
-    for event in _read_json_lines(events.EVENTS_FILE):
+    for event in events.read_json_lines(events.EVENTS_FILE):
         for entry in event.get("entry", []):
             for item in entry.get("messaging", []):
                 message = item.get("message", {})
@@ -33,7 +24,7 @@ def get_conversations() -> list[dict]:
                     {"from": "user", "text": text, "time": item["timestamp"]}
                 )
 
-    for reply in _read_json_lines(events.REPLIES_FILE):
+    for reply in events.read_json_lines(events.REPLIES_FILE):
         key = (reply["page_id"], reply["user_id"])
         conversations.setdefault(key, []).append(
             {"from": "agent", "text": reply["text"], "time": reply["time"]}

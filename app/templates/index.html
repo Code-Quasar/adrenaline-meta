@@ -1,14 +1,20 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Meta Conversations</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% block content %}
   <h1>Meta Conversations</h1>
 
   <p><a href="/login">Login with Facebook</a></p>
   <p>{{ status }}</p>
-</body>
-</html>
+
+  <a class="card" href="/connections/view">
+    <h2>Connections</h2>
+    {{ counts.pages }} Page(s) in {{ counts.portfolios }} portfolio group(s)
+  </a>
+  <a class="card" href="/conversations/view">
+    <h2>Conversations</h2>
+    {{ counts.conversations }} conversation(s)
+  </a>
+  <a class="card" href="/events/view">
+    <h2>Events</h2>
+    {{ counts.events }} event(s)
+  </a>
+{% endblock %}

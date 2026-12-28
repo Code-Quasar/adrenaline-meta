@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Connections{% endblock %}
+{% block content %}
+  <h1>Connections</h1>
+  {% for group in connections %}
+    <section>
+      <h2>{{ group.portfolio_name }}{% if group.portfolio_id %} <small>{{ group.portfolio_id }}</small>{% endif %}</h2>
+      <ul>
+        {% for page in group.pages %}
+          <li>{{ page.name }} <small>{{ page.page_id }}</small></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% else %}
+    <p>No Pages connected yet.</p>
+  {% endfor %}
+{% endblock %}

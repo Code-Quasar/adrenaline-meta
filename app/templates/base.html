@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Meta Conversations{% endblock %}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid #ddd; padding-bottom: .75rem; }
+    nav a[aria-current] { font-weight: bold; }
+    section, .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .card { display: block; color: inherit; text-decoration: none; }
+    h2 { font-size: .9rem; margin-top: 0; }
+    .message { width: fit-content; max-width: 80%; border-radius: 12px; padding: .5rem .75rem; margin-bottom: .5rem; }
+    .user { background: #eee; }
+    .agent { background: #dbeafe; margin-left: auto; }
+    .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <nav>
+    {% for path, label in [("/", "Home"), ("/connections/view", "Connections"), ("/conversations/view", "Conversations"), ("/events/view", "Events")] %}
+      <a href="{{ path }}" {% if request.url.path == path %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% block content %}{% endblock %}
+</body>
+</html>

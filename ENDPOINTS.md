@@ -2,16 +2,24 @@
 
 | Method | Path | Called by | Role |
 |---|---|---|---|
-| GET | `/` | Business user | Shows the page with the login button. |
+| GET | `/` | Business user | Shows the login button and links to the views. |
 | GET | `/login` | Login button | Redirects to Facebook Login for Business. |
 | GET | `/auth/callback` | Meta, after login | Gets the login and Page tokens, saves them and subscribes the Pages. |
 | GET | `/webhook` | Meta, from the dashboard | Verifies the webhook URL. |
 | POST | `/webhook` | Meta, on each new event | Saves the event and replies to text messages. |
 | GET | `/events` | You | Shows the saved events. |
+| GET | `/events/view` | You | Shows the events as a list. |
 | GET | `/conversations` | You | Returns the conversations as JSON. |
 | GET | `/conversations/view` | You | Shows the conversations as a chat page. |
 | GET | `/connections` | You | Returns the connected business portfolios and Pages. |
+| GET | `/connections/view` | You | Shows the portfolios and Pages. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
+
+## Browser views
+
+Open `/` to see the counts and reach the Connections, Conversations and Events
+views through the navigation bar. Reload a view to see new data. These views have
+no authentication.
 
 ## Login flow
 

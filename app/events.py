@@ -33,6 +33,31 @@ def save_reply(page_id: str, user_id: str, text: str) -> None:
     )
 
 
+def read_json_lines(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def list_events() -> list[dict]:
+    """Return one row per messaging item, the latest received first."""
+    rows = []
+    for event in read_json_lines(EVENTS_FILE):
+        for entry in event.get("entry") or [event]:
+            for item in entry.get("messaging") or [{}]:
+                time_ms = item.get("timestamp") or entry.get("time")
+                rows.append(
+                    {
+                        "page_id": entry.get("id"),
+                        "sender_id": item.get("sender", {}).get("id"),
+                        "text": item.get("message", {}).get("text"),
+                        "time": time_ms if isinstance(time_ms, int) else None,
+                        "raw": json.dumps(item or entry, indent=2, ensure_ascii=False),
+                    }
+                )
+    return rows[::-1]
+
+
 def read_events() -> str:
     if not EVENTS_FILE.exists():
         return ""

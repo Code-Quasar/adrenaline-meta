@@ -1,25 +1,10 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Conversations</title>
-  <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
-    section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-    h2 { font-size: .9rem; margin-top: 0; }
-    .message { width: fit-content; max-width: 80%; border-radius: 12px; padding: .5rem .75rem; margin-bottom: .5rem; }
-    .user { background: #eee; }
-    .agent { background: #dbeafe; margin-left: auto; }
-    .text { white-space: pre-wrap; overflow-wrap: anywhere; }
-    small { color: #666; }
-  </style>
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}Conversations{% endblock %}
+{% block content %}
   <h1>Conversations</h1>
   {% for conversation in conversations %}
     <section>
-      <h2>Page {{ conversation.page_id }} · User {{ conversation.user_id }}</h2>
+      <h2>Page {{ page_names.get(conversation.page_id, conversation.page_id) }} · User {{ conversation.user_id }}</h2>
       {% for message in conversation.messages %}
         <div class="message {{ message.from }}">
           <div class="text">{{ message.text }}</div>
@@ -30,5 +15,4 @@
   {% else %}
     <p>No conversations yet.</p>
   {% endfor %}
-</body>
-</html>
+{% endblock %}

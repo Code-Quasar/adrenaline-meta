@@ -14,9 +14,9 @@ from fastapi.templating import Jinja2Templates
 from app.config import settings
 from app.connections import get_connections, save_portfolios
 from app.conversations import get_conversations
-from app.events import read_events, save_event
+from app.events import list_events, read_events, save_event
 from app.replies import new_text_messages, reply_to_message
-from app.tokens import save_business_token, save_pages
+from app.tokens import list_pages, save_business_token, save_pages
 
 STATE_COOKIE = "oauth_state"
 
@@ -28,9 +28,23 @@ templates.env.filters["datetime"] = lambda ms: (
 
 
 def render_index(request: Request, status: str = "", status_code: int = 200):
+    connections = get_connections()
+    counts = {
+        "pages": sum(len(group["pages"]) for group in connections),
+        "portfolios": len(connections),
+        "conversations": len(get_conversations()),
+        "events": len(list_events()),
+    }
     return templates.TemplateResponse(
-        request, "index.html", {"status": status}, status_code=status_code
+        request,
+        "index.html",
+        {"status": status, "counts": counts},
+        status_code=status_code,
     )
+
+
+def page_names() -> dict[str, str]:
+    return {page["page_id"]: page["name"] for page in list_pages()}
 
 
 def get_pages(user_token: str, fields: str = "id,name,access_token") -> list[dict]:
@@ -264,6 +278,13 @@ def show_events():
     return PlainTextResponse(read_events() or "No events yet.")
 
 
+@app.get("/events/view")
+def view_events(request: Request):
+    return templates.TemplateResponse(
+        request, "events.html", {"events": list_events(), "page_names": page_names()}
+    )
+
+
 @app.get("/conversations")
 def show_conversations():
     return get_conversations()
@@ -272,13 +293,22 @@ def show_conversations():
 @app.get("/conversations/view")
 def view_conversations(request: Request):
     return templates.TemplateResponse(
-        request, "conversations.html", {"conversations": get_conversations()}
+        request,
+        "conversations.html",
+        {"conversations": get_conversations(), "page_names": page_names()},
     )
 
 
 @app.get("/connections")
 def show_connections():
     return get_connections()
+
+
+@app.get("/connections/view")
+def view_connections(request: Request):
+    return templates.TemplateResponse(
+        request, "connections.html", {"connections": get_connections()}
+    )
 
 
 @app.get("/health")
