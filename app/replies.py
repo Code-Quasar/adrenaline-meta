@@ -1,5 +1,6 @@
+from app.events import save_reply
 from app.llm import generate_reply
-from app.messenger import send_message
+from app.messenger import MAX_TEXT_LENGTH, send_message
 
 # Meta can deliver a message more than once; forgotten on restart.
 seen_message_ids: set[str] = set()
@@ -23,5 +24,5 @@ def new_text_messages(event: dict) -> list[tuple[str, str, str]]:
 
 def reply_to_message(page_id: str, sender_id: str, text: str) -> None:
     reply = generate_reply(text)
-    if reply:
-        send_message(page_id, sender_id, reply)
+    if reply and send_message(page_id, sender_id, reply):
+        save_reply(page_id, sender_id, reply[:MAX_TEXT_LENGTH])

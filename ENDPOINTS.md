@@ -43,7 +43,8 @@ for development only.
 
 After returning `200`, the app sends each customer text message to the LLM set by
 `LLM_API_URL`, `LLM_API_KEY` and `LLM_MODEL`, then sends the answer back from the
-same Page. No reply is sent if one of these settings is empty.
+same Page. No reply is sent if one of these settings is empty. Each reply that
+Meta accepts is appended to `data/replies.txt`.
 
 - Echoes, non-text messages and repeated message IDs are ignored. The IDs are
   kept in memory, so they are forgotten on restart.
