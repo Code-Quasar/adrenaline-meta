@@ -12,5 +12,10 @@ class Settings(BaseSettings):
     meta_verify_token: str = Field(min_length=1)
     meta_graph_api_version: str = Field(min_length=1)
 
+    # Optional: no auto-reply when these are empty
+    llm_api_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+
 
 settings = Settings()
