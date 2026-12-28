@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     meta_app_secret: str = Field(min_length=1)
     meta_login_config_id: str = Field(min_length=1)
     meta_redirect_uri: str = Field(min_length=1)
+    meta_verify_token: str = Field(min_length=1)
     meta_graph_api_version: str = Field(min_length=1)
 
 

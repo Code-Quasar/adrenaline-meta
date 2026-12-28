@@ -3,8 +3,8 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 import httpx
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi import FastAPI, Query, Request
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import settings
@@ -36,6 +36,18 @@ def get_pages(user_token: str) -> list[dict]:
         # The "next" URL already carries the query parameters.
         url, params = body.get("paging", {}).get("next"), None
     return pages
+
+
+def subscribe_page(page: dict) -> bool:
+    """Make Meta send this Page's messages to the app's webhook."""
+    response = httpx.post(
+        f"https://graph.facebook.com/{settings.meta_graph_api_version}/{page['id']}/subscribed_apps",
+        params={"subscribed_fields": "messages"},
+        headers={"Authorization": f"Bearer {page['access_token']}"},
+    )
+    if response.is_error:
+        print(f"Subscription of Page {page['id']} failed: {response.text}", flush=True)
+    return response.is_success
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -104,12 +116,29 @@ def auth_callback(
     if pages:
         save_pages(pages)
         status = f"Connected {len(pages)} Page(s)."
+        failed = [page["name"] for page in pages if not subscribe_page(page)]
+        if failed:
+            status += f" But webhook subscription failed for: {', '.join(failed)}."
     else:
         status = "Connected, but no Page was shared."
 
     page = render_index(request, status)
     page.delete_cookie(STATE_COOKIE)
     return page
+
+
+@app.get("/webhook")
+def verify_webhook(
+    mode: str = Query("", alias="hub.mode"),
+    verify_token: str = Query("", alias="hub.verify_token"),
+    challenge: str = Query("", alias="hub.challenge"),
+):
+    token_matches = secrets.compare_digest(
+        verify_token.encode(), settings.meta_verify_token.encode()
+    )
+    if mode != "subscribe" or not token_matches:
+        return PlainTextResponse("Verification failed.", 403)
+    return PlainTextResponse(challenge)
 
 
 @app.get("/health")
