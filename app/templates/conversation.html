@@ -14,5 +14,17 @@
     {% else %}
       <p>No messages.</p>
     {% endfor %}
+    {% set base = "/conversations/view/" ~ conversation.page_id ~ "/" ~ conversation.conversation_id %}
+    {% if draft and conversation.can_reply %}
+      <form method="post" action="{{ base }}/send">
+        <h2>Agent reply (not sent yet)</h2>
+        <div class="message agent"><div class="text">{{ draft }}</div></div>
+        <input type="hidden" name="text" value="{{ draft }}">
+        <button>Send to {{ conversation.user_name }}</button>
+      </form>
+    {% endif %}
+    <form method="post" action="{{ base }}/preview">
+      <button {% if not conversation.can_reply %}disabled{% endif %}>{{ "Generate another reply" if draft else "Reply with agent" }}</button>
+    </form>
   {% endif %}
 {% endblock %}

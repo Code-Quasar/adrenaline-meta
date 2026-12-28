@@ -12,6 +12,8 @@
 | GET | `/conversations` | You | Returns the conversations as JSON. |
 | GET | `/conversations/view` | You | Lists the conversations; each one opens its discussion. |
 | GET | `/conversations/view/{page_id}/{conversation_id}` | You | Shows the messages of one conversation. |
+| POST | `/conversations/view/{page_id}/{conversation_id}/preview` | Reply with agent button | Shows the agent's reply without sending it. |
+| POST | `/conversations/view/{page_id}/{conversation_id}/send` | Send button | Sends the previewed reply to the customer. |
 | GET | `/connections` | You | Returns the connected business portfolios and Pages. |
 | GET | `/connections/view` | You | Shows the portfolios and Pages. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
@@ -68,7 +70,8 @@ Meta accepts is appended to `data/replies.txt`.
 
 - Echoes, non-text messages and repeated message IDs are ignored. The IDs are
   kept in memory, so they are forgotten on restart.
-- There is no conversation history: each message is answered on its own.
+- Automatic replies use no conversation history: each message is answered on its
+  own.
 - Customer messages are sent to the LLM provider.
 
 ## Conversations
@@ -102,8 +105,15 @@ server's local time). Reload it to see new messages. Like `/events`, these
 endpoints have no authentication.
 
 `/conversations/view/{page_id}/{conversation_id}` shows the last 30 messages of a
-conversation, oldest first, with the Page's messages on the right. Like the other
-views, it has no authentication.
+conversation, oldest first, with the Page's messages on the right.
+
+**Reply with agent** sends the text of these messages to the LLM and shows its
+answer. Nothing reaches the customer until you press **Send**, which sends
+exactly that text from the Page as a real Messenger message. The button is
+disabled when `can_reply` is `false`.
+
+Like the other views, these pages have no authentication: while the app is
+public, anyone who knows the URL can read the messages and send replies.
 
 ## Connections
 

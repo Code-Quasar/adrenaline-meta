@@ -23,6 +23,6 @@ def new_text_messages(event: dict) -> list[tuple[str, str, str]]:
 
 
 def reply_to_message(page_id: str, sender_id: str, text: str) -> None:
-    reply = generate_reply(text)
+    reply = generate_reply([{"role": "user", "content": text}])
     if reply and send_message(page_id, sender_id, reply):
         save_reply(page_id, sender_id, reply[:MAX_TEXT_LENGTH])
