@@ -8,54 +8,7 @@
 <body>
   <h1>Meta Conversations</h1>
 
-  <button id="login" type="button" onclick="launchLogin()" disabled>Login with Facebook</button>
-  <p id="status"></p>
-
-  <script>
-    // Business tokens are only issued as a code, which <fb:login-button> cannot request.
-    function launchLogin() {
-      FB.login(handleLogin, {
-        config_id: '{{ config_id }}',
-        response_type: 'code',
-        override_default_response_type: true
-      });
-    }
-
-    function handleLogin(response) {
-      const status = document.getElementById('status');
-      if (!response.authResponse || !response.authResponse.code) {
-        status.textContent = 'Not connected.';
-        return;
-      }
-      fetch('/auth/callback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: response.authResponse.code })
-      }).then(function(result) {
-        status.textContent = result.ok ? 'Connected to Facebook.' : 'Connection failed.';
-      });
-    }
-
-    window.fbAsyncInit = function() {
-      FB.init({
-        appId      : '{{ app_id }}',
-        cookie     : true,
-        xfbml      : true,
-        version    : '{{ api_version }}'
-      });
-
-      FB.AppEvents.logPageView();
-      document.getElementById('login').disabled = false;
-
-    };
-
-    (function(d, s, id){
-       var js, fjs = d.getElementsByTagName(s)[0];
-       if (d.getElementById(id)) {return;}
-       js = d.createElement(s); js.id = id;
-       js.src = "https://connect.facebook.net/en_US/sdk.js";
-       fjs.parentNode.insertBefore(js, fjs);
-     }(document, 'script', 'facebook-jssdk'));
-  </script>
+  <p><a href="/login">Login with Facebook</a></p>
+  <p>{{ status }}</p>
 </body>
 </html>
