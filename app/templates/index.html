@@ -22,8 +22,17 @@
     }
 
     function statusChangeCallback(response) {
-      document.getElementById('status').textContent =
-        response.status === 'connected' ? 'Connected to Facebook.' : 'Not connected.';
+      const status = document.getElementById('status');
+      if (response.status !== 'connected') {
+        status.textContent = 'Not connected.';
+        return;
+      }
+      status.textContent = 'Connected to Facebook.';
+      fetch('/auth/callback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ access_token: response.authResponse.accessToken })
+      });
     }
 
     window.fbAsyncInit = function() {

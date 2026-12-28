@@ -3,6 +3,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
 
 from app.config import settings
 
@@ -21,6 +22,16 @@ def index(request: Request):
             "config_id": settings.meta_login_config_id,
         },
     )
+
+
+class AuthCallback(BaseModel):
+    access_token: str
+
+
+@app.post("/auth/callback", status_code=204)
+def auth_callback(payload: AuthCallback):
+    # Temporary, for local development: remove once the token is stored server-side.
+    print(f"Access token: {payload.access_token}", flush=True)
 
 
 @app.get("/health")
