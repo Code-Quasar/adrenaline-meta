@@ -107,45 +107,46 @@ def channel_router(channel: Channel) -> APIRouter:
     def view_thread(request: Request, page_id: str, thread_id: str):
         return render_thread(request, *load_thread(page_id, thread_id))
 
-    @channel_routes.post("/view/{page_id}/{thread_id}/preview")
-    def preview_thread(request: Request, page_id: str, thread_id: str):
-        current, error, status_code = load_thread(page_id, thread_id)
-        draft = None
-        if current:
-            history = to_history(current)
-            if not history:
-                error, status_code = "There is no text to reply to.", 400
-            else:
-                reply = generate_reply(history, system_prompt_for(channel, current))
-                if reply:
-                    draft = reply[: channel.max_text_length]
+    if channel.prompt:
+        @channel_routes.post("/view/{page_id}/{thread_id}/preview")
+        def preview_thread(request: Request, page_id: str, thread_id: str):
+            current, error, status_code = load_thread(page_id, thread_id)
+            draft = None
+            if current:
+                history = to_history(current)
+                if not history:
+                    error, status_code = "There is no text to reply to.", 400
                 else:
-                    error, status_code = "The agent could not generate a reply.", 502
-        return render_thread(request, current, error, status_code, draft)
+                    reply = generate_reply(history, system_prompt_for(channel, current))
+                    if reply:
+                        draft = reply[: channel.max_text_length]
+                    else:
+                        error, status_code = "The agent could not generate a reply.", 502
+            return render_thread(request, current, error, status_code, draft)
 
-    @channel_routes.post("/view/{page_id}/{thread_id}/send")
-    def send_thread_reply(
-        request: Request,
-        page_id: str,
-        thread_id: str,
-        body: bytes = Body(),
-    ):
-        current, error, status_code = load_thread(page_id, thread_id)
-        text = parse_qs(body.decode()).get("text", [""])[0]
-        text = text.replace("\r\n", "\n").strip()
-        if current:
-            if not text:
-                error, status_code = "There is no reply to send.", 400
-            else:
-                try:
-                    channel.send(current, text[: channel.max_text_length])
-                except GraphError as failure:
-                    error, status_code = _permission_message(failure), 502
+        @channel_routes.post("/view/{page_id}/{thread_id}/send")
+        def send_thread_reply(
+            request: Request,
+            page_id: str,
+            thread_id: str,
+            body: bytes = Body(),
+        ):
+            current, error, status_code = load_thread(page_id, thread_id)
+            text = parse_qs(body.decode()).get("text", [""])[0]
+            text = text.replace("\r\n", "\n").strip()
+            if current:
+                if not text:
+                    error, status_code = "There is no reply to send.", 400
                 else:
-                    return RedirectResponse(
-                        f"/{channel.name}/view/{page_id}/{thread_id}", 303
-                    )
-        return render_thread(request, current, error, status_code, text or None)
+                    try:
+                        channel.send(current, text[: channel.max_text_length])
+                    except GraphError as failure:
+                        error, status_code = _permission_message(failure), 502
+                    else:
+                        return RedirectResponse(
+                            f"/{channel.name}/view/{page_id}/{thread_id}", 303
+                        )
+            return render_thread(request, current, error, status_code, text or None)
 
     return channel_routes
 

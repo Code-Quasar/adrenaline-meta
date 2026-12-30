@@ -14,13 +14,16 @@
 | GET | `/messages/view/{page_id}/{thread_id}` | You | Shows one Messenger discussion. |
 | POST | `/messages/view/{page_id}/{thread_id}/preview` | Reply with agent button | Shows the agent's reply without sending it. |
 | POST | `/messages/view/{page_id}/{thread_id}/send` | Send button | Sends the confirmed reply to the customer. |
+| GET | `/comments` | You | Returns Page comment threads as JSON. |
+| GET | `/comments/view` | You | Lists comments from recent Page posts. |
+| GET | `/comments/view/{page_id}/{thread_id}` | You | Shows a comment and its replies with the post context. |
 | GET | `/connections` | You | Returns the connected business portfolios and Pages. |
 | GET | `/connections/view` | You | Shows the portfolios and Pages. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
 
 ## Browser views
 
-Open `/` to see the counts of Pages, portfolios and events, and reach the Connections, Messages and Events
+Open `/` to see the counts of Pages, portfolios and events, and reach the Connections, Messages, Comments and Events
 views through the navigation bar. Reload a view to see new data. These views have
 no authentication.
 
@@ -119,6 +122,14 @@ disabled when `can_reply` is `false`.
 
 Like the other views, these pages have no authentication: while the app is
 public, anyone who knows the URL can read the messages and send replies.
+
+## Comments
+
+`GET /comments` and `/comments/view` show top-level comments and their replies
+from each Page's 10 most recent posts. Each comment opens a thread that includes
+the post text as context. The app needs `pages_read_engagement`,
+`pages_read_user_content` and `pages_manage_engagement` in the Login for
+Business configuration; log in again after adding them.
 
 ## Connections
 
