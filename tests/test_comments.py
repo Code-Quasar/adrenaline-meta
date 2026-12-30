@@ -1,4 +1,10 @@
+from app.channels import CHANNELS
+from app.channels.base import Entry, Page, Thread
 from app.channels.comments.channel import CommentsChannel
+from app.channels.comments.prompt import build_prompt as comments_prompt
+from app.channels.messages.prompt import build_prompt as messages_prompt
+
+comments_channel = CHANNELS[1]
 
 
 def graph_post():
@@ -92,3 +98,63 @@ def test_unknown_comment_is_none(monkeypatch):
     )
 
     assert channel.get_thread("PAGE", "999_999") is None
+
+
+def test_prompts_include_the_product_once():
+    for prompt in (messages_prompt(), comments_prompt()):
+        assert prompt.count("## Product") == 1
+        assert "{{product}}" not in prompt
+
+
+def test_comment_preview_uses_the_comment_prompt(monkeypatch):
+    thread = Thread(
+        "1_2",
+        Page("PAGE", "Shop"),
+        "Sami",
+        True,
+        "1_2",
+        entries=[Entry(False, "b9adech?", 1)],
+        context="Promo blender",
+    )
+    prompts = []
+    monkeypatch.setattr(comments_channel, "get_thread", lambda *args: thread)
+    monkeypatch.setattr(
+        "app.web.routes.generate_reply",
+        lambda history, system_prompt: prompts.append(system_prompt) or "reply",
+    )
+
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    response = TestClient(app).post("/comments/view/PAGE/1_2/preview")
+
+    assert response.status_code == 200
+    assert "public comments" in prompts[0]
+    assert prompts[0].endswith("## Post\n\nPromo blender")
+
+
+def test_comment_send_replies_under_the_comment(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.channels.comments import channel as comments_module
+    from app.main import app
+
+    posted = []
+    monkeypatch.setattr(comments_module, "get_page_token", lambda page_id: "token")
+    monkeypatch.setattr(
+        comments_module.graph,
+        "post",
+        lambda path, token, **kwargs: posted.append((path, kwargs["json"])),
+    )
+    thread = Thread("1_2", Page("PAGE", "Shop"), "Sami", True, "1_2")
+    monkeypatch.setattr(comments_channel, "get_thread", lambda *args: thread)
+
+    response = TestClient(app).post(
+        "/comments/view/PAGE/1_2/send",
+        data={"text": "ابعثلنا ميساج"},
+        follow_redirects=False,
+    )
+
+    assert response.status_code == 303
+    assert posted == [("1_2/comments", {"message": "ابعثلنا ميساج"})]

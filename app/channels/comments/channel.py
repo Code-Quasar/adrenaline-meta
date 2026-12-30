@@ -1,6 +1,8 @@
+from collections.abc import Callable
 from datetime import datetime
 
 from app.channels.base import Entry, Page, Thread
+from app.channels.comments.prompt import build_prompt
 from app.core import graph
 from app.core.graph import GraphError
 from app.core.tokens import get_page_token, list_pages
@@ -33,7 +35,7 @@ class CommentsChannel:
     label = "Comments"
     closed_label = "replies closed"
     max_text_length = 8000
-    prompt = ""
+    prompt = build_prompt()
     tools = ()
 
     def list_pages(self) -> list[Page]:
@@ -91,7 +93,14 @@ class CommentsChannel:
         )
 
     def send(self, thread: Thread, text: str) -> None:
-        raise NotImplementedError("Comment replies are enabled in the next task.")
+        token = get_page_token(thread.page.id)
+        if not token:
+            raise GraphError("No token for this Page.")
+        graph.post(
+            f"{thread.reply_to}/comments",
+            token,
+            json={"message": text[: self.max_text_length]},
+        )
 
-    def event_jobs(self, event: dict) -> list:
+    def event_jobs(self, event: dict) -> list[Callable[[], None]]:
         return []

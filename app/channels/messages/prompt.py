@@ -6,7 +6,9 @@ PROMPTS_DIR = Path(__file__).parents[3] / "prompts"
 
 def build_prompt() -> str:
     """Return the shared sales instructions and example conversations."""
-    instructions = (PROMPTS_DIR / "system_prompt.md").read_text(encoding="utf-8")
+    product = (PROMPTS_DIR / "product.md").read_text(encoding="utf-8").strip()
+    instructions = (PROMPTS_DIR / "messages.md").read_text(encoding="utf-8")
+    instructions = instructions.replace("{{product}}", product)
     dataset = json.loads(
         (PROMPTS_DIR / "tunisian_derja_sales_conversations.json").read_text(
             encoding="utf-8"

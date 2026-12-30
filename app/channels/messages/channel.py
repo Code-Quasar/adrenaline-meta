@@ -1,4 +1,5 @@
 import re
+from collections.abc import Callable
 from datetime import datetime
 from functools import partial
 
@@ -119,7 +120,7 @@ class MessagesChannel:
     def send(self, thread: Thread, text: str) -> None:
         send_text(thread.page.id, thread.reply_to, text)
 
-    def event_jobs(self, event: dict) -> list:
+    def event_jobs(self, event: dict) -> list[Callable[[], None]]:
         from app.channels.messages.auto_reply import reply_to_message
 
         return [

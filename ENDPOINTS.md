@@ -17,6 +17,8 @@
 | GET | `/comments` | You | Returns Page comment threads as JSON. |
 | GET | `/comments/view` | You | Lists comments from recent Page posts. |
 | GET | `/comments/view/{page_id}/{thread_id}` | You | Shows a comment and its replies with the post context. |
+| POST | `/comments/view/{page_id}/{thread_id}/preview` | Reply with agent button | Shows a public comment reply without sending it. |
+| POST | `/comments/view/{page_id}/{thread_id}/send` | Send button | Publishes the confirmed reply under the comment. |
 | GET | `/connections` | You | Returns the connected business portfolios and Pages. |
 | GET | `/connections/view` | You | Shows the portfolios and Pages. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
@@ -72,9 +74,9 @@ same Page. No reply is sent if one of these settings is empty. Each reply that
 Meta accepts is appended to `data/replies.txt`.
 
 Every request to the LLM, including **Reply with agent**, starts with a system
-prompt: the sales instructions and product in `prompts/system_prompt.md`, then the
-example conversations in `prompts/tunisian_derja_sales_conversations.json`. Edit
-these files to change what the agent sells and how it talks; no restart is needed.
+prompt: `prompts/messages.md`, the shared `prompts/product.md`, and the example
+conversations in `prompts/tunisian_derja_sales_conversations.json`. Edit these
+files to change what the agent sells and how it talks; no restart is needed.
 
 - Echoes, non-text messages and repeated message IDs are ignored. The IDs are
   kept in memory, so they are forgotten on restart.
@@ -127,9 +129,12 @@ public, anyone who knows the URL can read the messages and send replies.
 
 `GET /comments` and `/comments/view` show top-level comments and their replies
 from each Page's 10 most recent posts. Each comment opens a thread that includes
-the post text as context. The app needs `pages_read_engagement`,
+the post text as context. **Reply with agent** previews a public reply and does
+not send it until you press **Send**. The app needs `pages_read_engagement`,
 `pages_read_user_content` and `pages_manage_engagement` in the Login for
 Business configuration; log in again after adding them.
+These views have no authentication; anyone who knows the URL can read comments
+and publish replies.
 
 ## Connections
 
