@@ -7,7 +7,7 @@ from fastapi.templating import Jinja2Templates
 from app.core.connections import get_connections
 from app.core.events import list_events
 
-templates = Jinja2Templates(directory=Path(__file__).parent.parent / "templates")
+templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 templates.env.filters["datetime"] = lambda ms: (
     f"{datetime.fromtimestamp(ms / 1000):%Y-%m-%d %H:%M}"
 )

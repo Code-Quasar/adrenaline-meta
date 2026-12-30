@@ -23,9 +23,14 @@
 </head>
 <body>
   <nav>
-    {% for path, label in [("/", "Home"), ("/connections/view", "Connections"), ("/conversations/view", "Conversations"), ("/events/view", "Events")] %}
+    {% for path, label in [("/", "Home"), ("/connections/view", "Connections")] %}
       <a href="{{ path }}" {% if request.url.path == path %}aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
+    {% for channel in channels %}
+      {% set path = "/" ~ channel.name ~ "/view" %}
+      <a href="{{ path }}" {% if request.url.path.startswith(path) %}aria-current="page"{% endif %}>{{ channel.label }}</a>
+    {% endfor %}
+    <a href="/events/view" {% if request.url.path == "/events/view" %}aria-current="page"{% endif %}>Events</a>
   </nav>
   {% block content %}{% endblock %}
 </body>

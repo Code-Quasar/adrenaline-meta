@@ -9,18 +9,18 @@
 | POST | `/webhook` | Meta, on each new event | Saves the event and replies to text messages. |
 | GET | `/events` | You | Shows the saved events. |
 | GET | `/events/view` | You | Shows the events as a list. |
-| GET | `/conversations` | You | Returns the conversations as JSON. |
-| GET | `/conversations/view` | You | Lists the conversations; each one opens its discussion. |
-| GET | `/conversations/view/{page_id}/{conversation_id}` | You | Shows the messages of one conversation. |
-| POST | `/conversations/view/{page_id}/{conversation_id}/preview` | Reply with agent button | Shows the agent's reply without sending it. |
-| POST | `/conversations/view/{page_id}/{conversation_id}/send` | Send button | Sends the previewed reply to the customer. |
+| GET | `/messages` | You | Returns Messenger threads as JSON. |
+| GET | `/messages/view` | You | Lists Messenger threads; each one opens the discussion. |
+| GET | `/messages/view/{page_id}/{thread_id}` | You | Shows one Messenger discussion. |
+| POST | `/messages/view/{page_id}/{thread_id}/preview` | Reply with agent button | Shows the agent's reply without sending it. |
+| POST | `/messages/view/{page_id}/{thread_id}/send` | Send button | Sends the confirmed reply to the customer. |
 | GET | `/connections` | You | Returns the connected business portfolios and Pages. |
 | GET | `/connections/view` | You | Shows the portfolios and Pages. |
 | GET | `/health` | You or monitoring | Returns `{"status": "ok"}`. |
 
 ## Browser views
 
-Open `/` to see the counts of Pages, portfolios and events, and reach the Connections, Conversations and Events
+Open `/` to see the counts of Pages, portfolios and events, and reach the Connections, Messages and Events
 views through the navigation bar. Reload a view to see new data. These views have
 no authentication.
 
@@ -80,9 +80,9 @@ these files to change what the agent sells and how it talks; no restart is neede
   included.
 - Customer messages are sent to the LLM provider.
 
-## Conversations
+## Messages
 
-`GET /conversations` fetches the Messenger conversations of every connected Page
+`GET /messages` fetches the Messenger conversations of every connected Page
 from Facebook, the most recently active first (`updated_time` is in
 milliseconds). It does not depend on the webhook, so it also works while the app
 is unpublished. `can_reply` is `false` when Meta no longer accepts a reply. A
@@ -90,15 +90,14 @@ Page that cannot be read is listed in `errors`.
 
 ```json
 {
-  "conversations": [
+  "threads": [
     {
       "page_id": "123",
-      "conversation_id": "t_789",
-      "user_id": "456",
-      "user_name": "Jane Doe",
+      "thread_id": "t_789",
+      "title": "Jane Doe",
       "updated_time": 1735689600000,
-      "snippet": "Hello",
-      "message_count": 3,
+      "preview": "Hello",
+      "count": 3,
       "can_reply": true
     }
   ],
@@ -106,11 +105,11 @@ Page that cannot be read is listed in `errors`.
 }
 ```
 
-Open `GET /conversations/view` to read the same data as a page (times are in the
+Open `GET /messages/view` to read the same data as a page (times are in the
 server's local time). Reload it to see new messages. Like `/events`, these
 endpoints have no authentication.
 
-`/conversations/view/{page_id}/{conversation_id}` shows the last 30 messages of a
+`/messages/view/{page_id}/{thread_id}` shows the last 30 messages of a
 conversation, oldest first, with the Page's messages on the right.
 
 **Reply with agent** sends the text of these messages to the LLM and shows its

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ channel.label }}{% endblock %}
+{% block content %}
+  <h1>{{ channel.label }}</h1>
+  {% for error in errors %}
+    <p class="error">Page {{ page_names.get(error.page_id, error.page_id) }}: {{ error.error }}</p>
+  {% endfor %}
+  {% for thread in threads %}
+    <a class="card" href="/{{ channel.name }}/view/{{ thread.page.id }}/{{ thread.id }}">
+      <h2>{{ thread.title }} · Page {{ page_names.get(thread.page.id, thread.page.name) }}</h2>
+      <div class="text">{{ thread.preview }}</div>
+      <small>{{ thread.count }} message(s) · {{ thread.updated_time | datetime }}{% if not thread.can_reply %} · {{ channel.closed_label }}{% endif %}</small>
+    </a>
+  {% else %}
+    {% if not errors %}<p>No {{ channel.label|lower }} yet.</p>{% endif %}
+  {% endfor %}
+{% endblock %}

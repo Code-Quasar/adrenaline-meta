@@ -16,7 +16,8 @@ os.environ.update(
 
 import pytest
 
-from app import replies
+from app.channels.messages import auto_reply
+from app.channels.messages import channel as messages
 from app.core import connections, events, tokens
 
 
@@ -26,9 +27,10 @@ def data_files(tmp_path, monkeypatch):
     for module, name in (
         (events, "EVENTS_FILE"),
         (events, "REPLIES_FILE"),
-        (replies, "REPLIES_FILE"),
+        (auto_reply, "REPLIES_FILE"),
         (tokens, "TOKENS_FILE"),
         (tokens, "BUSINESS_TOKENS_FILE"),
         (connections, "PORTFOLIOS_FILE"),
     ):
         monkeypatch.setattr(module, name, tmp_path / name.lower())
+    messages.seen_message_ids.clear()

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-  <h1>Meta Conversations</h1>
+  <h1>Meta Business</h1>
 
   <p><a href="/login">Login with Facebook</a></p>
   <p>{{ status }}</p>
@@ -9,10 +9,12 @@
     <h2>Connections</h2>
     {{ counts.pages }} Page(s) in {{ counts.portfolios }} portfolio group(s)
   </a>
-  <a class="card" href="/conversations/view">
-    <h2>Conversations</h2>
-    Messenger chats of the connected Pages
-  </a>
+  {% for channel in channels %}
+    <a class="card" href="/{{ channel.name }}/view">
+      <h2>{{ channel.label }}</h2>
+      Threads from the connected Pages
+    </a>
+  {% endfor %}
   <a class="card" href="/events/view">
     <h2>Events</h2>
     {{ counts.events }} event(s)

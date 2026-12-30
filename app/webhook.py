@@ -6,9 +6,9 @@ import secrets
 from fastapi import APIRouter, BackgroundTasks, Query, Request
 from fastapi.responses import PlainTextResponse
 
+from app.channels import CHANNELS
 from app.core.config import settings
 from app.core.events import save_event
-from app.replies import new_text_messages, reply_to_message
 
 router = APIRouter()
 
@@ -39,7 +39,8 @@ async def receive_webhook(request: Request, background_tasks: BackgroundTasks):
         return PlainTextResponse("Invalid signature.", 403)
     event = json.loads(body)
     save_event(event)
-    # Reply after responding: Meta expects a fast 200.
-    for message in new_text_messages(event):
-        background_tasks.add_task(reply_to_message, *message)
+    # Process after responding: Meta expects a fast 200.
+    for channel in CHANNELS:
+        for job in channel.event_jobs(event):
+            background_tasks.add_task(job)
     return PlainTextResponse("EVENT_RECEIVED")
